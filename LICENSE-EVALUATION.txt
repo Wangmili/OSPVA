@@ -1,0 +1,19 @@
+OSPVA Evaluation Binary License
+Copyright (c) 2026 Wangmili. All rights reserved.
+
+Permission is granted to download and use the OSPVA trial binary and supplied API
+headers solely for internal, non-production evaluation and benchmarking.
+Commercial deployment, production use, redistribution of OSPVA binaries, and
+sublicensing require prior written authorization from the copyright holder.
+No rights to the OSPVA planner implementation source code are granted.
+No evaluation expiry date is imposed by this document.
+
+The software is provided AS IS, without warranty of any kind. To the maximum
+extent permitted by applicable law, the copyright holder is not liable for
+damages arising from its use.
+
+Third-party components remain subject to their respective licenses. Their
+notices are included in THIRD-PARTY-NOTICES.txt and Ruckig-MIT.txt. These
+evaluation restrictions apply to OSPVA's proprietary portions only.
+
+Contact: https://github.com/Wangmili/OSPVA/issues
