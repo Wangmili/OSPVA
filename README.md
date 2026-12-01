@@ -3,11 +3,10 @@
 实时轨迹生成与多轴时间同步 C++ 库。支持起终位置、速度、加速度输入，各轴独立速度 / 加速度 / Jerk 上限，以及最早共同可行时间同步。
 
 - [项目主页与实际轨迹曲线](https://wangmili.github.io/OSPVA/)
-- [下载 Linux x86_64 试用动态库](https://github.com/Wangmili/OSPVA/releases/tag/v1.0.0-trial)
-- [中文接入说明](TRIAL-GUIDE.md)
-- [试用反馈与商务联系](https://github.com/Wangmili/OSPVA/issues)
+- [在线生成单轴轨迹](https://wangmili.github.io/OSPVA/#playground)
+- [体验反馈与商务联系](https://github.com/Wangmili/OSPVA/issues)
 
-本公开仓库仅包含宣传页面、实际生成的采样数据、接口使用说明及许可信息。试用库通过 Releases 分发，包含动态库与必要的接口声明，不包含规划器实现源码。
+本公开仓库仅包含宣传页面、实际生成的采样数据、接口使用说明及许可信息。在线体验通过编译后的 WebAssembly 运行实际 C++ 单轴求解器，不包含规划器实现源码。
 
 ## 本机性能实测
 
@@ -21,4 +20,4 @@
 
 [CSV](assets/trajectories/three-axis.csv) · [输入与采样 JSON](assets/trajectories/three-axis.json) · [SVG](assets/trajectories/three-axis.svg)
 
-试用包仅供内部非生产评估，商业部署需另行授权，详见 [评估许可](LICENSE-EVALUATION.txt)。第三方许可独立适用。
+在线体验与评估库仅供内部非生产评估，商业部署需另行授权，详见 [评估许可](LICENSE-EVALUATION.txt)。第三方许可独立适用。
