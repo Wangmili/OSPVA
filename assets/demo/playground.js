@@ -4,7 +4,6 @@
   const status=document.getElementById('demo-status'), charts=document.getElementById('demo-charts');
   const result=document.getElementById('demo-result'), slider=document.getElementById('demo-time');
   const keys=['p0','v0','a0','pf','vf','af','vmax','amax','jmax'];
-  const presets={rest:[0,0,0,10,0,0,3,2,4],moving:[0,-2.2,2.5,-2,-.5,0,5,3,3],reverse:[5,0,0,-3,0,0,4,2,5]};
   let worker,ready=false,busy=false,request=0,timer,latest,submitted,dirty=false,download;
   function say(message,error=false){status.textContent=message;status.classList.toggle('error',error);}
   function controls(){button.disabled=!ready||busy;button.textContent=busy?'正在生成…':ready?'生成单轴轨迹':'加载规划引擎…';}
@@ -81,11 +80,6 @@
   }
   form.addEventListener('submit',e=>{e.preventDefault();solve();});
   form.addEventListener('input',()=>{dirty=true;if(latest){result.classList.add('stale');say('输入已更改，下方保留上次结果；点击生成可更新。');}});
-  document.querySelectorAll('[data-demo-preset]').forEach(b=>b.addEventListener('click',()=>{
-    if(busy)return;
-    presets[b.dataset.demoPreset].forEach((v,i)=>form.elements[keys[i]].value=v);
-    dirty=true;if(ready)solve();
-  }));
   slider.addEventListener('input',sample);
   let width=0;new ResizeObserver(()=>{if(charts.clientWidth!==width){width=charts.clientWidth;draw();}}).observe(charts);
   boot();
