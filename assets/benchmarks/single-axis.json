@@ -33,12 +33,12 @@
       "label": "随机端点",
       "axes": 1,
       "ospva": {
-        "p50": 0.461,
-        "p99": 0.621
+        "p50": 0.431,
+        "p99": 0.671
       },
       "ruckig": {
-        "p50": 0.531,
-        "p99": 0.742
+        "p50": 0.541,
+        "p99": 0.802
       }
     },
     {
@@ -46,12 +46,12 @@
       "label": "变动约束",
       "axes": 1,
       "ospva": {
-        "p50": 0.411,
-        "p99": 0.621
+        "p50": 0.391,
+        "p99": 0.692
       },
       "ruckig": {
-        "p50": 0.541,
-        "p99": 0.701
+        "p50": 0.551,
+        "p99": 0.822
       }
     },
     {
@@ -59,12 +59,12 @@
       "label": "静止起停",
       "axes": 1,
       "ospva": {
-        "p50": 0.131,
-        "p99": 0.151
+        "p50": 0.14,
+        "p99": 0.24
       },
       "ruckig": {
         "p50": 0.28,
-        "p99": 0.311
+        "p99": 0.431
       }
     }
   ],
@@ -72,20 +72,20 @@
     {
       "seed": 717,
       "group": "random",
-      "ospva_p50": 0.461,
-      "ospva_p99": 0.641,
+      "ospva_p50": 0.431,
+      "ospva_p99": 0.671,
       "ruckig_p50": 0.541,
-      "ruckig_p99": 0.742,
+      "ruckig_p99": 0.802,
       "failures": 0,
       "maximum_duration_difference": 1.77636e-15
     },
     {
       "seed": 717,
       "group": "heterogeneous",
-      "ospva_p50": 0.411,
-      "ospva_p99": 0.661,
-      "ruckig_p50": 0.541,
-      "ruckig_p99": 0.751,
+      "ospva_p50": 0.391,
+      "ospva_p99": 0.742,
+      "ruckig_p50": 0.551,
+      "ruckig_p99": 0.822,
       "failures": 0,
       "maximum_duration_difference": 1.77636e-15
     },
@@ -93,59 +93,59 @@
       "seed": 717,
       "group": "rest",
       "ospva_p50": 0.131,
-      "ospva_p99": 0.151,
+      "ospva_p99": 0.171,
       "ruckig_p50": 0.28,
-      "ruckig_p99": 0.311,
+      "ruckig_p99": 0.391,
       "failures": 0,
       "maximum_duration_difference": 8.88178e-16
     },
     {
       "seed": 1129,
       "group": "random",
-      "ospva_p50": 0.461,
-      "ospva_p99": 0.621,
-      "ruckig_p50": 0.531,
-      "ruckig_p99": 0.731,
+      "ospva_p50": 0.451,
+      "ospva_p99": 0.681,
+      "ruckig_p50": 0.541,
+      "ruckig_p99": 0.802,
       "failures": 0,
       "maximum_duration_difference": 1.77636e-15
     },
     {
       "seed": 1129,
       "group": "heterogeneous",
-      "ospva_p50": 0.42,
-      "ospva_p99": 0.611,
-      "ruckig_p50": 0.541,
-      "ruckig_p99": 0.682,
+      "ospva_p50": 0.411,
+      "ospva_p99": 0.682,
+      "ruckig_p50": 0.542,
+      "ruckig_p99": 0.792,
       "failures": 0,
       "maximum_duration_difference": 3.55271e-15
     },
     {
       "seed": 1129,
       "group": "rest",
-      "ospva_p50": 0.13,
-      "ospva_p99": 0.151,
+      "ospva_p50": 0.14,
+      "ospva_p99": 0.24,
       "ruckig_p50": 0.28,
-      "ruckig_p99": 0.311,
+      "ruckig_p99": 0.431,
       "failures": 0,
       "maximum_duration_difference": 8.88178e-16
     },
     {
       "seed": 3911,
       "group": "random",
-      "ospva_p50": 0.451,
-      "ospva_p99": 0.621,
-      "ruckig_p50": 0.531,
-      "ruckig_p99": 0.751,
+      "ospva_p50": 0.431,
+      "ospva_p99": 0.671,
+      "ruckig_p50": 0.541,
+      "ruckig_p99": 0.802,
       "failures": 0,
       "maximum_duration_difference": 1.77636e-15
     },
     {
       "seed": 3911,
       "group": "heterogeneous",
-      "ospva_p50": 0.41,
-      "ospva_p99": 0.621,
-      "ruckig_p50": 0.541,
-      "ruckig_p99": 0.701,
+      "ospva_p50": 0.391,
+      "ospva_p99": 0.692,
+      "ruckig_p50": 0.551,
+      "ruckig_p99": 0.831,
       "failures": 0,
       "maximum_duration_difference": 3.55271e-15
     },
@@ -153,13 +153,13 @@
       "seed": 3911,
       "group": "rest",
       "ospva_p50": 0.14,
-      "ospva_p99": 0.171,
-      "ruckig_p50": 0.28,
-      "ruckig_p99": 0.381,
+      "ospva_p99": 0.26,
+      "ruckig_p50": 0.281,
+      "ruckig_p99": 0.48,
       "failures": 0,
       "maximum_duration_difference": 8.88178e-16
     }
   ],
-  "revision": "Compile-time velocity-mode specialization and local sign comparisons; same equations, root tolerance and trajectory validation.",
-  "source_sha256": "1e7874a0be43837f01986491bb060c34460f4ff15b319c9eefe8c02b4bd9c875"
+  "revision": "Inline zero-acceleration cruise boundaries; reuse time-reversal invariants in channel polynomial coefficients; defer infeasible triangular polynomial construction. Same root tolerances and full trajectory validation.",
+  "source_sha256": "f3e18abaaec0f26c2ff563a38fff95ad9d2b98ee803b92c02d5ad799a6642225"
 }
