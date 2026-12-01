@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320" role="img" aria-labelledby="title desc"><title id="title">机械臂多关节同步搬运示意</title><desc id="desc">机械臂伸向传送带上的工件，三个关节的示意时间线在共同终点对齐。</desc><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#182c30"/><stop offset="1" stop-color="#0d1822"/></linearGradient><linearGradient id="metal" x2="0" y2="1"><stop stop-color="#c6d6dc"/><stop offset="1" stop-color="#708e9b"/></linearGradient><radialGradient id="glow"><stop stop-color="#c4f36a" stop-opacity=".13"/><stop offset="1" stop-color="#c4f36a" stop-opacity="0"/></radialGradient><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#35505b" stroke-opacity=".25"/></pattern></defs><rect width="640" height="320" rx="14" fill="url(#bg)"/><rect x="20" y="20" width="600" height="280" fill="url(#grid)"/><ellipse cx="350" cy="130" rx="270" ry="200" fill="url(#glow)"/><g font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#edf5f4" font-size="19">
+<text x="30" y="40" fill="#c4f36a" font-size="17" letter-spacing="2">多关节协同</text>
+<path d="M305 264H605" stroke="#425b65" stroke-width="2"/>
+<rect x="333" y="229" width="258" height="28" rx="8" fill="#29414d" stroke="#65808d"/>
+<g fill="#111f28" stroke="#78919c" stroke-width="2"><circle cx="355" cy="243" r="8"/><circle cx="391" cy="243" r="8"/><circle cx="427" cy="243" r="8"/><circle cx="463" cy="243" r="8"/><circle cx="499" cy="243" r="8"/><circle cx="535" cy="243" r="8"/><circle cx="571" cy="243" r="8"/></g>
+<path d="M353 258V274M570 258V274" stroke="#78919c" stroke-width="8"/>
+<path d="M91 211 150 116 283 84 357 152" fill="none" stroke="#65808d" stroke-width="11" stroke-linecap="round" stroke-dasharray="5 11" opacity=".3"/>
+<path d="M88 232V211L184 112 325 132 408 180" fill="none" stroke="#465e6c" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M88 211 184 112 325 132" fill="none" stroke="url(#metal)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M325 132 408 180" stroke="#c4f36a" stroke-width="16" stroke-linecap="round"/>
+<path d="M102 205 191 125 323 144" fill="none" stroke="#314956" stroke-width="3"/>
+<path d="M52 233H124L135 254H39Z" fill="#78919c"/>
+<g fill="#152631" stroke="#c4f36a" stroke-width="3"><circle cx="88" cy="211" r="16"/><circle cx="184" cy="112" r="18"/><circle cx="325" cy="132" r="14"/></g>
+<g fill="#c4f36a"><circle cx="88" cy="211" r="5"/><circle cx="184" cy="112" r="5"/><circle cx="325" cy="132" r="4"/></g>
+<path d="M408 180 428 191M413 203 428 191 444 200M413 203V216M444 200V216" fill="none" stroke="#c1d2d8" stroke-width="6" stroke-linecap="round"/>
+<path d="M419 203H441V228H419Z" fill="#c4f36a" fill-opacity=".16" stroke="#c4f36a" stroke-width="2"/>
+<path d="M463 199H499V228H463Z" fill="#29414d" stroke="#78919c" stroke-width="2"/>
+<text x="477" y="89" fill="#b3c5cb" font-size="17">平滑抓取与搬运</text><path d="M499 101 478 130 444 173" fill="none" stroke="#69828b" stroke-dasharray="4 5"/>
+<g font-size="14" fill="#a8bac5"><text x="43" y="274">J1</text><text x="43" y="292">J2</text><text x="43" y="310">J3</text></g>
+<path d="M71 269H196M93 287H196M121 305H196" stroke="#c4f36a" stroke-width="4" stroke-linecap="round"/>
+<path d="M196 259V313" stroke="#b3c5cb" stroke-dasharray="3 4"/>
+<text x="216" y="290" fill="#c4f36a" font-size="17">同一时刻到达</text>
+</g></svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320" role="img" aria-labelledby="title desc"><title id="title">运动中更新目标与状态接续示意</title><desc id="desc">已执行轨迹在当前状态处接续至新目标，原目标和原轨迹使用灰色虚线表示。</desc><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#182c30"/><stop offset="1" stop-color="#0d1822"/></linearGradient><linearGradient id="metal" x2="0" y2="1"><stop stop-color="#c6d6dc"/><stop offset="1" stop-color="#708e9b"/></linearGradient><radialGradient id="glow"><stop stop-color="#c4f36a" stop-opacity=".13"/><stop offset="1" stop-color="#c4f36a" stop-opacity="0"/></radialGradient><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#35505b" stroke-opacity=".25"/></pattern></defs><rect width="640" height="320" rx="14" fill="url(#bg)"/><rect x="20" y="20" width="600" height="280" fill="url(#grid)"/><ellipse cx="350" cy="130" rx="270" ry="200" fill="url(#glow)"/><g font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#edf5f4" font-size="19">
+<text x="30" y="40" fill="#c4f36a" font-size="17" letter-spacing="2">运动中更新目标</text>
+<path d="M45 265H596M45 265V78" stroke="#405962" stroke-width="2"/>
+<path d="M60 233C127 233 149 126 250 149" fill="none" stroke="#86a5d6" stroke-width="5" stroke-linecap="round"/>
+<path d="M250 149C350 172 389 76 553 82" fill="none" stroke="#78909e" stroke-width="3" stroke-dasharray="7 8"/>
+<path d="M250 149C350 172 388 232 550 230" fill="none" stroke="#c4f36a" stroke-width="5" stroke-linecap="round"/>
+<circle cx="250" cy="149" r="21" fill="#c4f36a" fill-opacity=".08" stroke="#c4f36a" stroke-opacity=".4"/><circle cx="250" cy="149" r="7" fill="#c4f36a"/>
+<circle cx="553" cy="82" r="8" fill="#152631" stroke="#78909e" stroke-width="2"/><path d="m546 75 14 14m-14 0 14-14" stroke="#78909e" stroke-width="2"/>
+<circle cx="550" cy="230" r="15" fill="none" stroke="#c4f36a" stroke-opacity=".4"/><circle cx="550" cy="230" r="6" fill="#c4f36a"/>
+<text x="467" y="62" fill="#a8bac5" font-size="17">原目标</text><text x="471" y="273" fill="#c4f36a" font-size="18">新目标</text>
+<path d="M250 172V205" stroke="#6c8993" stroke-dasharray="3 4"/>
+<rect x="150" y="207" width="200" height="34" rx="17" fill="#20352e" stroke="#658b46"/><text x="250" y="230" text-anchor="middle" font-size="16" fill="#d1e6c1">当前状态 p / v / a</text>
+<rect x="82" y="73" width="186" height="34" rx="17" fill="#223744"/><text x="175" y="96" text-anchor="middle" font-size="16" fill="#bad0dc">视觉 / 任务指令更新</text>
+<path d="M275 90H332V129" fill="none" stroke="#65808d" stroke-dasharray="4 5"/>
+<g font-size="16"><path d="M75 294H102" stroke="#86a5d6" stroke-width="4"/><text x="113" y="300" fill="#a8bac5">已执行部分</text><path d="M270 294H297" stroke="#c4f36a" stroke-width="4"/><text x="308" y="300" fill="#a8bac5">新接续轨迹</text></g>
+</g></svg>
