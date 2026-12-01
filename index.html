@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="OSPVA 原生 C++ 实时轨迹生成库：支持速度、加速度与 Jerk 约束下的单轴规划和多轴时间同步。单轴中位规划耗时 0.45–0.55 μs；2–6 轴随机端点同步实测，求解速度为 Ruckig Community 的 2.40–2.91 倍。">
+  <meta name="description" content="OSPVA 原生 C++ 实时轨迹生成库：支持速度、加速度与 Jerk 约束下的单轴规划和多轴时间同步。单轴中位规划耗时 0.13–0.51 μs；2–6 轴随机端点同步实测，求解速度为 Ruckig Community 的 2.40–2.91 倍。">
   <meta name="color-scheme" content="dark">
   <title>OSPVA · 微秒级轨迹生成，多轴同步到达</title>
   <style>
@@ -45,7 +45,7 @@
         <p class="eyebrow">实时轨迹生成 · 多轴时间同步</p>
         <h1>让多轴平滑到达，<br><span>让规划快至微秒。</span></h1>
         <p class="intro">OSPVA 是一款<strong>原生 C++ 运动轨迹生成库</strong>。输入各轴的起终位置、速度、加速度，以及速度、加速度和 jerk（加加速度）上限，即可生成平滑的 S 曲线轨迹，让多个关节在同一时刻到达各自目标。</p>
-        <p class="lead-proof">单轴中位规划耗时 <strong>0.45–0.55 μs</strong><br>2–6 轴随机端点同步实测<br>求解速度为 Ruckig Community 的 <strong>2.40–2.91 倍</strong></p>
+        <p class="lead-proof">单轴中位规划耗时 <strong>0.13–0.51 μs</strong><br>2–6 轴随机端点同步实测<br>求解速度为 Ruckig Community 的 <strong>2.40–2.91 倍</strong></p>
         <div class="actions"><a class="button" href="#performance">查看速度优势</a><a class="button secondary" href="#playground">立即在线体验</a></div>
         <p class="hero-caption">速度 / 加速度 / Jerk 约束 · 非零起终状态 · 单轴与多轴</p>
       </div>
@@ -66,7 +66,7 @@
     </div>
 
     <div class="metrics" aria-label="与 Ruckig Community 对比的 P50 求解速度倍数">
-      <div class="metric"><span class="number">0.501<em>μs</em></span><p>单轴随机运动端点 · P50</p><small>Ruckig 0.541 μs · OSPVA 快约 8%</small></div>
+      <div class="metric"><span class="number">0.131<em>μs</em></span><p>单轴静止起停 · P50</p><small>Ruckig 0.280 μs · 求解速度 2.14 倍</small></div>
       <div class="metric"><span class="number">2.91<em>×</em></span><p>6 轴随机运动端点</p><small>2.144 μs 对比 6.242 μs</small></div>
       <div class="metric"><span class="number">3.69<em>×</em></span><p>6 轴静止起停</p><small>0.621 μs 对比 2.294 μs</small></div>
     </div>
@@ -118,8 +118,8 @@
         <p class="group-desc" id="group-description">单轴完整规划：随机运动端点、每条输入变动约束、静止起停。原生 C++ 实测，不含浏览器通信与绘图耗时。</p>
         <div class="chart-hint"><span>完整规划耗时 / μs · 条形越短越快</span><span id="metric-label">P50 · 速度倍数</span></div>
         <div class="chart" id="chart" role="list" aria-label="单轴完整规划耗时对比"></div>
-        <div class="chart-footer" id="chart-summary" aria-live="polite">单轴三类输入的中位耗时为 <strong>0.451–0.551 μs</strong>；随机端点与变动约束下分别快约 <strong>8% / 22%</strong>，静止起停下 Ruckig 更快。</div>
-        <noscript><style>.switch,.group-switch{display:none}</style><table style="width:100%;text-align:left"><caption>单轴完整规划耗时 P50（μs）</caption><tr><th>输入</th><th>OSPVA</th><th>Ruckig</th></tr><tr><td>随机端点</td><td>0.501</td><td>0.541</td></tr><tr><td>变动约束</td><td>0.451</td><td>0.551</td></tr><tr><td>静止起停</td><td>0.551</td><td>0.281</td></tr></table></noscript>
+        <div class="chart-footer" id="chart-summary" aria-live="polite">单轴三类输入的中位耗时为 <strong>0.131–0.511 μs</strong>，求解速度为 Ruckig 的 <strong>1.08–2.14 倍</strong>；静止起停的中位耗时降低约 <strong>53%</strong>。</div>
+        <noscript><style>.switch,.group-switch{display:none}</style><table style="width:100%;text-align:left"><caption>单轴完整规划耗时 P50（μs）</caption><tr><th>输入</th><th>OSPVA</th><th>Ruckig</th></tr><tr><td>随机端点</td><td>0.511</td><td>0.551</td></tr><tr><td>变动约束</td><td>0.461</td><td>0.541</td></tr><tr><td>静止起停</td><td>0.131</td><td>0.280</td></tr></table></noscript>
       </div>
       <p class="benchmark-caption">原生 C++ · 单线程 · 3 个种子 · P50 / P99 · 复用规划对象 · <a href="assets/benchmarks/single-axis.json">单轴原始测试数据</a></p>
     </section>
@@ -152,7 +152,7 @@
   <script>
     'use strict';
     const measurements = {
-      single:{"name":"单轴完整规划","description":"单轴完整规划：随机运动端点、每条输入变动约束、静止起停。原生 C++ 实测，不含浏览器通信与绘图耗时。","rows":[{"group":"random","label":"随机端点","axes":1,"ospva":{"p50":0.501,"p99":0.792},"ruckig":{"p50":0.541,"p99":0.812}},{"group":"heterogeneous","label":"变动约束","axes":1,"ospva":{"p50":0.451,"p99":0.662},"ruckig":{"p50":0.551,"p99":0.722}},{"group":"rest","label":"静止起停","axes":1,"ospva":{"p50":0.551,"p99":0.572},"ruckig":{"p50":0.281,"p99":0.311}}]},
+      single:{"name":"单轴完整规划","description":"单轴完整规划：随机运动端点、每条输入变动约束、静止起停。原生 C++ 实测，不含浏览器通信与绘图耗时。","rows":[{"group":"random","label":"随机端点","axes":1,"ospva":{"p50":0.511,"p99":0.812},"ruckig":{"p50":0.551,"p99":0.862}},{"group":"heterogeneous","label":"变动约束","axes":1,"ospva":{"p50":0.461,"p99":0.691},"ruckig":{"p50":0.541,"p99":0.751}},{"group":"rest","label":"静止起停","axes":1,"ospva":{"p50":0.131,"p99":0.17},"ruckig":{"p50":0.28,"p99":0.381}}]},
       random:{name:'随机运动端点',description:'随机设置起终速度、加速度，规划多轴同步运动。',rows:[
         {axes:2,ospva:{p50:0.722,p99:2.925},ruckig:{p50:1.733,p99:3.356}},
         {axes:3,ospva:{p50:1.092,p99:3.687},ruckig:{p50:2.886,p99:5.010}},
@@ -188,7 +188,7 @@
       document.getElementById('chart').setAttribute('aria-label',`${group.name}耗时对比`);
       document.getElementById('group-description').textContent=group.description;
       document.getElementById('metric-label').textContent=`${metric.toUpperCase()} · 速度倍数`;
-      document.getElementById('chart-summary').innerHTML=currentGroup==='single' ? (metric==='p50' ? "单轴三类输入的中位耗时为 <strong>0.451–0.551 μs</strong>；随机端点与变动约束下分别快约 <strong>8% / 22%</strong>，静止起停下 Ruckig 更快。" : '单轴三类输入的 P99 为 <strong>0.572–0.792 μs</strong>。随机端点与变动约束下低于 Ruckig；静止起停下 Ruckig 更低。') : `本组 2–6 轴求解速度为 Ruckig 的 <strong>${Math.min(...ratios).toFixed(2)}–${Math.max(...ratios).toFixed(2)} 倍</strong>，${metric==='p50'?'中位':'P99'}耗时降低 <strong>${Math.min(...reductions).toFixed(1)}%–${Math.max(...reductions).toFixed(1)}%</strong>。`;
+      document.getElementById('chart-summary').innerHTML=currentGroup==='single' ? (metric==='p50' ? "单轴三类输入的中位耗时为 <strong>0.131–0.511 μs</strong>，求解速度为 Ruckig 的 <strong>1.08–2.14 倍</strong>；静止起停的中位耗时降低约 <strong>53%</strong>。" : '单轴三类输入的 P99 为 <strong>0.170–0.812 μs</strong>，所测三类输入均低于 Ruckig。') : `本组 2–6 轴求解速度为 Ruckig 的 <strong>${Math.min(...ratios).toFixed(2)}–${Math.max(...ratios).toFixed(2)} 倍</strong>，${metric==='p50'?'中位':'P99'}耗时降低 <strong>${Math.min(...reductions).toFixed(1)}%–${Math.max(...reductions).toFixed(1)}%</strong>。`;
     }
     document.querySelectorAll('[data-metric]').forEach(button=>button.addEventListener('click',()=>{currentMetric=button.dataset.metric;render();}));
     document.querySelectorAll('[data-group]').forEach(button=>button.addEventListener('click',()=>{currentGroup=button.dataset.group;render();}));

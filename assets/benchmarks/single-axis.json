@@ -33,12 +33,12 @@
       "label": "随机端点",
       "axes": 1,
       "ospva": {
-        "p50": 0.501,
-        "p99": 0.792
+        "p50": 0.511,
+        "p99": 0.812
       },
       "ruckig": {
-        "p50": 0.541,
-        "p99": 0.812
+        "p50": 0.551,
+        "p99": 0.862
       }
     },
     {
@@ -46,12 +46,12 @@
       "label": "变动约束",
       "axes": 1,
       "ospva": {
-        "p50": 0.451,
-        "p99": 0.662
+        "p50": 0.461,
+        "p99": 0.691
       },
       "ruckig": {
-        "p50": 0.551,
-        "p99": 0.722
+        "p50": 0.541,
+        "p99": 0.751
       }
     },
     {
@@ -59,12 +59,12 @@
       "label": "静止起停",
       "axes": 1,
       "ospva": {
-        "p50": 0.551,
-        "p99": 0.572
+        "p50": 0.131,
+        "p99": 0.17
       },
       "ruckig": {
-        "p50": 0.281,
-        "p99": 0.311
+        "p50": 0.28,
+        "p99": 0.381
       }
     }
   ],
@@ -72,10 +72,10 @@
     {
       "seed": 717,
       "group": "random",
-      "ospva_p50": 0.501,
-      "ospva_p99": 0.792,
-      "ruckig_p50": 0.541,
-      "ruckig_p99": 0.812,
+      "ospva_p50": 0.511,
+      "ospva_p99": 0.812,
+      "ruckig_p50": 0.551,
+      "ruckig_p99": 0.862,
       "failures": 0,
       "maximum_duration_difference": 1.77636e-15
     },
@@ -83,29 +83,29 @@
       "seed": 717,
       "group": "heterogeneous",
       "ospva_p50": 0.451,
-      "ospva_p99": 0.662,
+      "ospva_p99": 0.702,
       "ruckig_p50": 0.541,
-      "ruckig_p99": 0.702,
+      "ruckig_p99": 0.751,
       "failures": 0,
       "maximum_duration_difference": 1.77636e-15
     },
     {
       "seed": 717,
       "group": "rest",
-      "ospva_p50": 0.551,
-      "ospva_p99": 0.572,
-      "ruckig_p50": 0.281,
-      "ruckig_p99": 0.311,
+      "ospva_p50": 0.14,
+      "ospva_p99": 0.19,
+      "ruckig_p50": 0.28,
+      "ruckig_p99": 0.421,
       "failures": 0,
       "maximum_duration_difference": 8.88178e-16
     },
     {
       "seed": 1129,
       "group": "random",
-      "ospva_p50": 0.491,
-      "ospva_p99": 0.671,
-      "ruckig_p50": 0.531,
-      "ruckig_p99": 0.741,
+      "ospva_p50": 0.511,
+      "ospva_p99": 0.802,
+      "ruckig_p50": 0.541,
+      "ruckig_p99": 0.861,
       "failures": 0,
       "maximum_duration_difference": 1.77636e-15
     },
@@ -113,19 +113,19 @@
       "seed": 1129,
       "group": "heterogeneous",
       "ospva_p50": 0.461,
-      "ospva_p99": 0.792,
-      "ruckig_p50": 0.551,
-      "ruckig_p99": 0.832,
+      "ospva_p99": 0.662,
+      "ruckig_p50": 0.541,
+      "ruckig_p99": 0.731,
       "failures": 0,
       "maximum_duration_difference": 3.55271e-15
     },
     {
       "seed": 1129,
       "group": "rest",
-      "ospva_p50": 0.551,
-      "ospva_p99": 0.571,
-      "ruckig_p50": 0.281,
-      "ruckig_p99": 0.311,
+      "ospva_p50": 0.131,
+      "ospva_p99": 0.17,
+      "ruckig_p50": 0.28,
+      "ruckig_p99": 0.381,
       "failures": 0,
       "maximum_duration_difference": 8.88178e-16
     },
@@ -133,31 +133,33 @@
       "seed": 3911,
       "group": "random",
       "ospva_p50": 0.511,
-      "ospva_p99": 0.792,
-      "ruckig_p50": 0.551,
-      "ruckig_p99": 0.842,
+      "ospva_p99": 1.042,
+      "ruckig_p50": 0.581,
+      "ruckig_p99": 1.684,
       "failures": 0,
       "maximum_duration_difference": 1.77636e-15
     },
     {
       "seed": 3911,
       "group": "heterogeneous",
-      "ospva_p50": 0.451,
-      "ospva_p99": 0.661,
+      "ospva_p50": 0.461,
+      "ospva_p99": 0.691,
       "ruckig_p50": 0.551,
-      "ruckig_p99": 0.722,
+      "ruckig_p99": 0.772,
       "failures": 0,
       "maximum_duration_difference": 3.55271e-15
     },
     {
       "seed": 3911,
       "group": "rest",
-      "ospva_p50": 0.561,
-      "ospva_p99": 0.711,
-      "ruckig_p50": 0.29,
-      "ruckig_p99": 0.451,
+      "ospva_p50": 0.131,
+      "ospva_p99": 0.161,
+      "ruckig_p50": 0.281,
+      "ruckig_p99": 0.34,
       "failures": 0,
       "maximum_duration_difference": 8.88178e-16
     }
-  ]
+  ],
+  "revision": "Rest-to-rest closed form shared with the public single-axis entry point; replaces prior general-path measurements.",
+  "source_sha256": "61d4601f7ec16dc84684f1af74d28592954b1f7d1a5da7fdea3beceb62e5a8c2"
 }
