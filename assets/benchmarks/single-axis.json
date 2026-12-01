@@ -33,11 +33,11 @@
       "axes": 1,
       "ospva": {
         "p50": 0.431,
-        "p99": 0.661
+        "p99": 0.602
       },
       "ruckig": {
         "p50": 0.531,
-        "p99": 0.811
+        "p99": 0.751
       },
       "label": "随机端点"
     },
@@ -45,12 +45,12 @@
       "group": "heterogeneous",
       "axes": 1,
       "ospva": {
-        "p50": 0.401,
-        "p99": 0.772
+        "p50": 0.381,
+        "p99": 0.631
       },
       "ruckig": {
-        "p50": 0.551,
-        "p99": 0.902
+        "p50": 0.541,
+        "p99": 0.711
       },
       "label": "变动约束"
     },
@@ -59,11 +59,11 @@
       "axes": 1,
       "ospva": {
         "p50": 0.12,
-        "p99": 0.261
+        "p99": 0.15
       },
       "ruckig": {
         "p50": 0.28,
-        "p99": 0.471
+        "p99": 0.321
       },
       "label": "静止起停"
     }
@@ -72,20 +72,20 @@
     {
       "seed": 717,
       "group": "random",
-      "ospva_p50": 0.461,
-      "ospva_p99": 0.731,
+      "ospva_p50": 0.431,
+      "ospva_p99": 0.651,
+      "ruckig_p50": 0.531,
+      "ruckig_p99": 0.751,
+      "failures": 0,
+      "maximum_duration_difference": 1.77636e-15
+    },
+    {
+      "seed": 717,
+      "group": "heterogeneous",
+      "ospva_p50": 0.381,
+      "ospva_p99": 0.671,
       "ruckig_p50": 0.541,
-      "ruckig_p99": 0.841,
-      "failures": 0,
-      "maximum_duration_difference": 1.77636e-15
-    },
-    {
-      "seed": 717,
-      "group": "heterogeneous",
-      "ospva_p50": 0.411,
-      "ospva_p99": 0.792,
-      "ruckig_p50": 0.551,
-      "ruckig_p99": 0.841,
+      "ruckig_p99": 0.751,
       "failures": 0,
       "maximum_duration_difference": 1.77636e-15
     },
@@ -93,73 +93,73 @@
       "seed": 717,
       "group": "rest",
       "ospva_p50": 0.12,
-      "ospva_p99": 0.271,
+      "ospva_p99": 0.161,
       "ruckig_p50": 0.28,
-      "ruckig_p99": 0.471,
+      "ruckig_p99": 0.391,
       "failures": 0,
       "maximum_duration_difference": 8.88178e-16
     },
     {
       "seed": 1129,
       "group": "random",
+      "ospva_p50": 0.421,
+      "ospva_p99": 0.581,
+      "ruckig_p50": 0.531,
+      "ruckig_p99": 0.732,
+      "failures": 0,
+      "maximum_duration_difference": 1.77636e-15
+    },
+    {
+      "seed": 1129,
+      "group": "heterogeneous",
+      "ospva_p50": 0.381,
+      "ospva_p99": 0.601,
+      "ruckig_p50": 0.541,
+      "ruckig_p99": 0.671,
+      "failures": 0,
+      "maximum_duration_difference": 3.55271e-15
+    },
+    {
+      "seed": 1129,
+      "group": "rest",
+      "ospva_p50": 0.12,
+      "ospva_p99": 0.141,
+      "ruckig_p50": 0.271,
+      "ruckig_p99": 0.301,
+      "failures": 0,
+      "maximum_duration_difference": 8.88178e-16
+    },
+    {
+      "seed": 3911,
+      "group": "random",
       "ospva_p50": 0.431,
+      "ospva_p99": 0.602,
+      "ruckig_p50": 0.54,
+      "ruckig_p99": 0.751,
+      "failures": 0,
+      "maximum_duration_difference": 1.77636e-15
+    },
+    {
+      "seed": 3911,
+      "group": "heterogeneous",
+      "ospva_p50": 0.39,
       "ospva_p99": 0.631,
-      "ruckig_p50": 0.531,
-      "ruckig_p99": 0.792,
-      "failures": 0,
-      "maximum_duration_difference": 1.77636e-15
-    },
-    {
-      "seed": 1129,
-      "group": "heterogeneous",
-      "ospva_p50": 0.401,
-      "ospva_p99": 0.772,
-      "ruckig_p50": 0.561,
-      "ruckig_p99": 0.902,
+      "ruckig_p50": 0.551,
+      "ruckig_p99": 0.711,
       "failures": 0,
       "maximum_duration_difference": 3.55271e-15
     },
     {
-      "seed": 1129,
+      "seed": 3911,
       "group": "rest",
       "ospva_p50": 0.12,
-      "ospva_p99": 0.221,
-      "ruckig_p50": 0.28,
-      "ruckig_p99": 0.401,
-      "failures": 0,
-      "maximum_duration_difference": 8.88178e-16
-    },
-    {
-      "seed": 3911,
-      "group": "random",
-      "ospva_p50": 0.431,
-      "ospva_p99": 0.661,
-      "ruckig_p50": 0.531,
-      "ruckig_p99": 0.811,
-      "failures": 0,
-      "maximum_duration_difference": 1.77636e-15
-    },
-    {
-      "seed": 3911,
-      "group": "heterogeneous",
-      "ospva_p50": 0.391,
-      "ospva_p99": 0.771,
-      "ruckig_p50": 0.551,
-      "ruckig_p99": 0.912,
-      "failures": 0,
-      "maximum_duration_difference": 3.55271e-15
-    },
-    {
-      "seed": 3911,
-      "group": "rest",
-      "ospva_p50": 0.16,
-      "ospva_p99": 0.261,
-      "ruckig_p50": 0.381,
-      "ruckig_p99": 0.531,
+      "ospva_p99": 0.15,
+      "ruckig_p50": 0.29,
+      "ruckig_p99": 0.321,
       "failures": 0,
       "maximum_duration_difference": 8.88178e-16
     }
   ],
-  "revision": "Retested after numerical stability repair; native single-thread planning, unchanged validation tolerances.",
-  "source_sha256": "2df77db6354b918a95b82459c16a0cebd7f3f81cfbd85a659184f29c5f6c609f"
+  "revision": "Retested after fixed-time reconstruction and numerical certificate repair; unchanged validation tolerances.",
+  "source_sha256": "708c9d78d73f363af68ad505ed437e09b51f4c4c5732f94dc2192d7b050d512a"
 }
