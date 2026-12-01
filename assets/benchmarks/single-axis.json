@@ -33,12 +33,12 @@
       "label": "随机端点",
       "axes": 1,
       "ospva": {
-        "p50": 0.511,
-        "p99": 0.812
+        "p50": 0.481,
+        "p99": 0.701
       },
       "ruckig": {
-        "p50": 0.551,
-        "p99": 0.862
+        "p50": 0.541,
+        "p99": 0.792
       }
     },
     {
@@ -46,12 +46,12 @@
       "label": "变动约束",
       "axes": 1,
       "ospva": {
-        "p50": 0.461,
-        "p99": 0.691
+        "p50": 0.431,
+        "p99": 0.651
       },
       "ruckig": {
         "p50": 0.541,
-        "p99": 0.751
+        "p99": 0.701
       }
     },
     {
@@ -60,11 +60,11 @@
       "axes": 1,
       "ospva": {
         "p50": 0.131,
-        "p99": 0.17
+        "p99": 0.261
       },
       "ruckig": {
         "p50": 0.28,
-        "p99": 0.381
+        "p99": 0.421
       }
     }
   ],
@@ -72,20 +72,20 @@
     {
       "seed": 717,
       "group": "random",
-      "ospva_p50": 0.511,
-      "ospva_p99": 0.812,
-      "ruckig_p50": 0.551,
-      "ruckig_p99": 0.862,
+      "ospva_p50": 0.51,
+      "ospva_p99": 1.042,
+      "ruckig_p50": 0.672,
+      "ruckig_p99": 1.773,
       "failures": 0,
       "maximum_duration_difference": 1.77636e-15
     },
     {
       "seed": 717,
       "group": "heterogeneous",
-      "ospva_p50": 0.451,
-      "ospva_p99": 0.702,
-      "ruckig_p50": 0.541,
-      "ruckig_p99": 0.751,
+      "ospva_p50": 0.461,
+      "ospva_p99": 1.122,
+      "ruckig_p50": 0.691,
+      "ruckig_p99": 1.773,
       "failures": 0,
       "maximum_duration_difference": 1.77636e-15
     },
@@ -93,73 +93,73 @@
       "seed": 717,
       "group": "rest",
       "ospva_p50": 0.14,
-      "ospva_p99": 0.19,
+      "ospva_p99": 0.401,
+      "ruckig_p50": 0.341,
+      "ruckig_p99": 1.132,
+      "failures": 0,
+      "maximum_duration_difference": 8.88178e-16
+    },
+    {
+      "seed": 1129,
+      "group": "random",
+      "ospva_p50": 0.481,
+      "ospva_p99": 0.701,
+      "ruckig_p50": 0.541,
+      "ruckig_p99": 0.792,
+      "failures": 0,
+      "maximum_duration_difference": 1.77636e-15
+    },
+    {
+      "seed": 1129,
+      "group": "heterogeneous",
+      "ospva_p50": 0.431,
+      "ospva_p99": 0.641,
+      "ruckig_p50": 0.541,
+      "ruckig_p99": 0.701,
+      "failures": 0,
+      "maximum_duration_difference": 3.55271e-15
+    },
+    {
+      "seed": 1129,
+      "group": "rest",
+      "ospva_p50": 0.131,
+      "ospva_p99": 0.231,
+      "ruckig_p50": 0.28,
+      "ruckig_p99": 0.41,
+      "failures": 0,
+      "maximum_duration_difference": 8.88178e-16
+    },
+    {
+      "seed": 3911,
+      "group": "random",
+      "ospva_p50": 0.481,
+      "ospva_p99": 0.661,
+      "ruckig_p50": 0.541,
+      "ruckig_p99": 0.751,
+      "failures": 0,
+      "maximum_duration_difference": 1.77636e-15
+    },
+    {
+      "seed": 3911,
+      "group": "heterogeneous",
+      "ospva_p50": 0.431,
+      "ospva_p99": 0.651,
+      "ruckig_p50": 0.541,
+      "ruckig_p99": 0.701,
+      "failures": 0,
+      "maximum_duration_difference": 3.55271e-15
+    },
+    {
+      "seed": 3911,
+      "group": "rest",
+      "ospva_p50": 0.13,
+      "ospva_p99": 0.261,
       "ruckig_p50": 0.28,
       "ruckig_p99": 0.421,
       "failures": 0,
       "maximum_duration_difference": 8.88178e-16
-    },
-    {
-      "seed": 1129,
-      "group": "random",
-      "ospva_p50": 0.511,
-      "ospva_p99": 0.802,
-      "ruckig_p50": 0.541,
-      "ruckig_p99": 0.861,
-      "failures": 0,
-      "maximum_duration_difference": 1.77636e-15
-    },
-    {
-      "seed": 1129,
-      "group": "heterogeneous",
-      "ospva_p50": 0.461,
-      "ospva_p99": 0.662,
-      "ruckig_p50": 0.541,
-      "ruckig_p99": 0.731,
-      "failures": 0,
-      "maximum_duration_difference": 3.55271e-15
-    },
-    {
-      "seed": 1129,
-      "group": "rest",
-      "ospva_p50": 0.131,
-      "ospva_p99": 0.17,
-      "ruckig_p50": 0.28,
-      "ruckig_p99": 0.381,
-      "failures": 0,
-      "maximum_duration_difference": 8.88178e-16
-    },
-    {
-      "seed": 3911,
-      "group": "random",
-      "ospva_p50": 0.511,
-      "ospva_p99": 1.042,
-      "ruckig_p50": 0.581,
-      "ruckig_p99": 1.684,
-      "failures": 0,
-      "maximum_duration_difference": 1.77636e-15
-    },
-    {
-      "seed": 3911,
-      "group": "heterogeneous",
-      "ospva_p50": 0.461,
-      "ospva_p99": 0.691,
-      "ruckig_p50": 0.551,
-      "ruckig_p99": 0.772,
-      "failures": 0,
-      "maximum_duration_difference": 3.55271e-15
-    },
-    {
-      "seed": 3911,
-      "group": "rest",
-      "ospva_p50": 0.131,
-      "ospva_p99": 0.161,
-      "ruckig_p50": 0.281,
-      "ruckig_p99": 0.34,
-      "failures": 0,
-      "maximum_duration_difference": 8.88178e-16
     }
   ],
-  "revision": "Rest-to-rest closed form shared with the public single-axis entry point; replaces prior general-path measurements.",
-  "source_sha256": "61d4601f7ec16dc84684f1af74d28592954b1f7d1a5da7fdea3beceb62e5a8c2"
+  "revision": "Expanded channel polynomial coefficients, shared inverse jerk in profile construction, and conservative acceleration-saturation time bound. Same precision and trajectory validation.",
+  "source_sha256": "581987278d36e79d3783d39e986ac0bd29dde089aed3373d60011f4e6d48e0bd"
 }
