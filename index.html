@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="OSPVA 原生 C++ 实时轨迹生成库：支持速度、加速度与 Jerk 约束下的单轴规划和多轴时间同步。单轴中位规划耗时 0.13–0.48 μs；2–6 轴随机端点同步实测，求解速度为 Ruckig Community 的 2.40–2.91 倍。">
+  <meta name="description" content="OSPVA 原生 C++ 实时轨迹生成库：支持速度、加速度与 Jerk 约束下的单轴规划和多轴时间同步。单轴中位规划耗时 0.13–0.46 μs；2–6 轴随机端点同步实测，求解速度为 Ruckig Community 的 2.40–2.91 倍。">
   <meta name="color-scheme" content="dark">
   <title>OSPVA · 微秒级轨迹生成，多轴同步到达</title>
   <style>
@@ -31,12 +31,16 @@
     .demo-layout{display:grid;grid-template-columns:350px minmax(0,1fr);gap:30px;align-items:start}.demo-form fieldset{border:0;padding:0;margin:0 0 24px;min-width:0}.demo-form legend{font-size:18px;font-weight:650;margin-bottom:12px}.demo-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.demo-fields label{font-size:14px;color:var(--muted);display:block}.demo-fields input{display:block;width:100%;margin-top:6px;background:var(--bg);border:1px solid #526673;border-radius:5px;color:var(--ink);padding:11px 9px;font:16px/1.3 system-ui;min-height:46px}.demo-fields input:focus-visible{outline:2px solid var(--green);outline-offset:2px}.demo-form .button{border:0;width:100%;cursor:pointer}.demo-form .button:disabled{opacity:.6;cursor:wait}.demo-status{font-size:15px;color:var(--green);min-height:54px;margin:16px 0 0}.demo-status.error{color:#ffae9f}.demo-hint{font-size:14px;color:var(--muted);margin:14px 0 0}.demo-output{min-width:0;border-left:1px solid var(--line);padding-left:28px}.demo-output[hidden]{display:none}.demo-output.stale{opacity:.7}.demo-result-top{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:18px}.demo-result-top h3{font-size:17px;margin:0;color:var(--muted)}.demo-result-top strong{font-size:27px;color:var(--green);font-variant-numeric:tabular-nums}.demo-result-top a{color:var(--green);font-size:14px;text-decoration:underline;text-underline-offset:4px}.demo-summary{font-size:14px;color:var(--muted);overflow-wrap:anywhere}.demo-charts svg{display:block;width:100%;height:auto;margin:0 0 15px}.demo-state{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 20px}.demo-state span{color:var(--muted);font-size:14px}.demo-state output{display:block;color:var(--ink);font-size:18px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.demo-footnote{font-size:14px;color:var(--muted);margin:18px 0 0}.demo-footnote a{color:var(--green)}.demo-loading{color:var(--muted)}
     @media(max-width:1000px){.demo-layout{grid-template-columns:1fr}.demo-output{padding-left:0;border-left:0;border-top:1px solid var(--line);padding-top:24px}.demo-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 22px}.demo-form .demo-submit-block{grid-column:1/-1}.demo-fields{grid-template-columns:1fr}.demo-form .button{width:auto;min-width:220px}}
     @media(max-width:680px){.demo-form{display:block}.demo-fields{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.demo-fields input{padding:11px 6px}.demo-form .button{width:100%}.demo-result-top strong{font-size:23px}.demo-panel{padding:22px 13px}.demo-state output{font-size:16px}}
+
+    .application-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.application-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px}.application-tag{display:block;font-size:14px;color:var(--green);margin-bottom:14px}.application-card h3{font-size:23px;line-height:1.5;margin-bottom:12px}.application-card p{font-size:16px;color:var(--muted);margin:0}.application-flow{margin-top:24px;padding:28px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(115deg,#152821,var(--panel) 65%)}.application-flow-intro{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:24px}.application-flow-intro h3{font-size:22px;margin:0}.application-flow-intro p{font-size:14px;color:var(--muted);margin:0}.application-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.application-steps li{padding:18px 14px;border:1px solid #42514e;border-radius:7px;min-width:0;background:#101c23}.application-steps b{display:block;font-size:17px;line-height:1.5;margin-bottom:8px}.application-steps span{font-size:14px;color:var(--muted);display:block}.application-steps .application-ospva{border-color:#86a54b;background:#203027}.application-ospva b{color:var(--green)}.application-scope{font-size:14px;color:var(--muted);margin:20px 0 0}.application-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:24px}.application-actions>a:not(.button){color:var(--green);font-size:15px}
+    @media(max-width:900px){.application-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-tag{display:none}}
+    @media(max-width:680px){.application-grid{grid-template-columns:1fr;gap:16px}.application-card{padding:23px}.application-card h3{font-size:21px}.application-flow{padding:22px 17px}.application-flow-intro{display:block}.application-flow-intro p{margin-top:8px}.application-steps{grid-template-columns:1fr}.application-actions{gap:18px}}
   </style>
 </head>
 <body>
   <header><nav class="wrap nav" aria-label="主导航">
     <a class="brand" href="#" aria-label="OSPVA 首页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 23 11 9h9l9 14H3Z" fill="none" stroke="#c4f36a" stroke-width="2.4"/><path d="m11 23 5-9 5 9" fill="none" stroke="#c4f36a" stroke-width="2.4"/></svg>OSPVA</a>
-    <div class="nav-links"><a href="#capabilities">功能能力</a><a href="#performance">性能对比</a><a href="#trajectories">实际轨迹</a><a class="desktop-link" href="#playground">在线体验</a></div>
+    <div class="nav-links"><a href="#capabilities">功能能力</a><a class="desktop-link" href="#applications">应用场景</a><a href="#performance">性能对比</a><a href="#trajectories">实际轨迹</a><a class="desktop-link" href="#playground">在线体验</a></div>
     <span class="nav-tag">REAL-TIME TRAJECTORY GENERATION</span>
   </nav></header>
   <main class="wrap">
@@ -44,8 +48,8 @@
       <div>
         <p class="eyebrow">实时轨迹生成 · 多轴时间同步</p>
         <h1>让多轴平滑到达，<br><span>让规划快至微秒。</span></h1>
-        <p class="intro">OSPVA 是一款<strong>原生 C++ 运动轨迹生成库</strong>。输入各轴的起终位置、速度、加速度，以及速度、加速度和 jerk（加加速度）上限，即可生成平滑的 S 曲线轨迹，让多个关节在同一时刻到达各自目标。</p>
-        <p class="lead-proof">单轴中位规划耗时 <strong>0.13–0.48 μs</strong><br>2–6 轴随机端点同步实测<br>求解速度为 Ruckig Community 的 <strong>2.40–2.91 倍</strong></p>
+        <p class="intro">OSPVA 是一款<strong>原生 C++ 运动轨迹生成库</strong>。输入各轴的起终位置、速度、加速度，以及速度、加速度和 jerk（加加速度）上限，即可生成平滑的 S 曲线轨迹，让多个关节在同一时刻到达各自目标，并支持从当前运动状态接续到新的目标。</p>
+        <p class="lead-proof">单轴中位规划耗时 <strong>0.13–0.46 μs</strong><br>2–6 轴随机端点同步实测<br>求解速度为 Ruckig Community 的 <strong>2.40–2.91 倍</strong></p>
         <div class="actions"><a class="button" href="#performance">查看速度优势</a><a class="button secondary" href="#playground">立即在线体验</a></div>
         <p class="hero-caption">速度 / 加速度 / Jerk 约束 · 非零起终状态 · 单轴与多轴</p>
       </div>
@@ -90,6 +94,27 @@
     </section>
 
 
+    <section id="applications" aria-labelledby="applications-title">
+      <div class="section-top"><div><p class="eyebrow">MOTION THAT ADAPTS</p><h2 id="applications-title">目标变了，运动接得上。</h2><p>让机械臂在运动中接收新目标，让多轴设备平滑调整动作。OSPVA 为你的实时规划系统提供快速、受约束的轨迹生成能力。</p></div><span class="pill">机械臂 · 伺服 · 自动化</span></div>
+      <div class="application-grid">
+        <article class="application-card"><span class="application-tag">机械臂抓取与装配</span><h3>多个关节，协同完成动作。</h3><p>为各关节设置独立运动约束，生成同时到达目标的轨迹。适用于抓取、搬运、装配和多轴定位，让关节运动平滑衔接，减少急剧加速度变化。</p></article>
+        <article class="application-card"><span class="application-tag">在线目标更新</span><h3>不必先停下，再重新出发。</h3><p>以当前的位置、速度和加速度作为新起点，生成到最新目标的轨迹。可接入视觉定位、目标预测或操作指令，服务传送带抓取、目标位置修正与运动中改道。</p></article>
+        <article class="application-card"><span class="application-tag">动态避障协同</span><h3>新绕行目标，快速生成新轨迹。</h3><p>上层路径规划器提供候选绕行目标，OSPVA 将当前运动状态接续到新目标。碰撞检测模块检查生成的整段轨迹后，由控制器下发执行，形成动态重规划流程。</p></article>
+        <article class="application-card"><span class="application-tag">设备节拍与平滑停车</span><h3>跟随任务节拍，平滑改变动作。</h3><p>多轴运动可设置共同完成时间的下限，配合工序节拍。控制器给定合适的停车位置后，可将终止速度与加速度设为零，生成受速度、加速度和 Jerk 限制的停车轨迹。</p></article>
+      </div>
+      <div class="application-flow" aria-label="机械臂在线重规划的系统集成示意">
+        <div class="application-flow-intro"><h3>从环境变化，到下一段运动。</h3><p>系统集成示意</p></div>
+        <ol class="application-steps">
+          <li><b>感知与决策</b><span>视觉、任务指令或障碍变化</span></li>
+          <li><b>上层路径规划</b><span>确定候选路径与目标状态</span></li>
+          <li class="application-ospva"><b>OSPVA 轨迹生成</b><span>当前状态接续 · 多轴同步</span></li>
+          <li><b>轨迹检查与执行</b><span>整段碰撞检查 · 控制器采样</span></li>
+        </ol>
+        <p class="application-scope">OSPVA 负责运动轨迹与时间同步；环境建模、几何路径搜索和碰撞检测由集成系统提供。关节同步不等于末端沿指定直线运动，生成的整段轨迹需要经过上层碰撞检查。</p>
+      </div>
+      <div class="application-actions"><a class="button secondary" href="#playground">体验从当前状态生成新轨迹</a><a href="https://github.com/Wangmili/OSPVA/issues">交流你的机器人应用需求</a></div>
+    </section>
+
     <section id="playground" aria-labelledby="demo-title">
       <div class="section-top"><div><p class="eyebrow">TRY OSPVA LIVE</p><h2 id="demo-title">输入你的条件，立即生成单轴轨迹。</h2><p>设置起终位置、速度、加速度和三阶运动约束，亲自体验 OSPVA 的实际规划结果。</p></div><span class="pill">在线单轴体验</span></div>
       <div class="chart-panel demo-panel">
@@ -118,8 +143,8 @@
         <p class="group-desc" id="group-description">单轴完整规划：随机运动端点、每条输入变动约束、静止起停。原生 C++ 实测，不含浏览器通信与绘图耗时。</p>
         <div class="chart-hint"><span>完整规划耗时 / μs · 条形越短越快</span><span id="metric-label">P50 · 速度倍数</span></div>
         <div class="chart" id="chart" role="list" aria-label="单轴完整规划耗时对比"></div>
-        <div class="chart-footer" id="chart-summary" aria-live="polite">单轴三类输入的中位耗时为 <strong>0.131–0.481 μs</strong>，求解速度为 Ruckig 的 <strong>1.12–2.14 倍</strong>；静止起停的中位耗时降低约 <strong>53%</strong>。</div>
-        <noscript><style>.switch,.group-switch{display:none}</style><table style="width:100%;text-align:left"><caption>单轴完整规划耗时 P50（μs）</caption><tr><th>输入</th><th>OSPVA</th><th>Ruckig</th></tr><tr><td>随机端点</td><td>0.481</td><td>0.541</td></tr><tr><td>变动约束</td><td>0.431</td><td>0.541</td></tr><tr><td>静止起停</td><td>0.131</td><td>0.280</td></tr></table></noscript>
+        <div class="chart-footer" id="chart-summary" aria-live="polite">单轴三类输入的中位耗时为 <strong>0.131–0.461 μs</strong>，求解速度为 Ruckig 的 <strong>1.15–2.14 倍</strong>；静止起停的中位耗时降低约 <strong>53%</strong>。</div>
+        <noscript><style>.switch,.group-switch{display:none}</style><table style="width:100%;text-align:left"><caption>单轴完整规划耗时 P50（μs）</caption><tr><th>输入</th><th>OSPVA</th><th>Ruckig</th></tr><tr><td>随机端点</td><td>0.461</td><td>0.531</td></tr><tr><td>变动约束</td><td>0.411</td><td>0.541</td></tr><tr><td>静止起停</td><td>0.131</td><td>0.280</td></tr></table></noscript>
       </div>
       <p class="benchmark-caption">原生 C++ · 单线程 · 3 个种子 · P50 / P99 · 复用规划对象 · <a href="assets/benchmarks/single-axis.json">单轴原始测试数据</a></p>
     </section>
@@ -152,7 +177,7 @@
   <script>
     'use strict';
     const measurements = {
-      single:{"name":"单轴完整规划","description":"单轴完整规划：随机运动端点、每条输入变动约束、静止起停。原生 C++ 实测，不含浏览器通信与绘图耗时。","rows":[{"group":"random","label":"随机端点","axes":1,"ospva":{"p50":0.481,"p99":0.701},"ruckig":{"p50":0.541,"p99":0.792}},{"group":"heterogeneous","label":"变动约束","axes":1,"ospva":{"p50":0.431,"p99":0.651},"ruckig":{"p50":0.541,"p99":0.701}},{"group":"rest","label":"静止起停","axes":1,"ospva":{"p50":0.131,"p99":0.261},"ruckig":{"p50":0.28,"p99":0.421}}]},
+      single:{"name":"单轴完整规划","description":"单轴完整规划：随机运动端点、每条输入变动约束、静止起停。原生 C++ 实测，不含浏览器通信与绘图耗时。","rows":[{"group":"random","label":"随机端点","axes":1,"ospva":{"p50":0.461,"p99":0.621},"ruckig":{"p50":0.531,"p99":0.742}},{"group":"heterogeneous","label":"变动约束","axes":1,"ospva":{"p50":0.411,"p99":0.621},"ruckig":{"p50":0.541,"p99":0.701}},{"group":"rest","label":"静止起停","axes":1,"ospva":{"p50":0.131,"p99":0.151},"ruckig":{"p50":0.28,"p99":0.311}}]},
       random:{name:'随机运动端点',description:'随机设置起终速度、加速度，规划多轴同步运动。',rows:[
         {axes:2,ospva:{p50:0.722,p99:2.925},ruckig:{p50:1.733,p99:3.356}},
         {axes:3,ospva:{p50:1.092,p99:3.687},ruckig:{p50:2.886,p99:5.010}},
@@ -188,7 +213,7 @@
       document.getElementById('chart').setAttribute('aria-label',`${group.name}耗时对比`);
       document.getElementById('group-description').textContent=group.description;
       document.getElementById('metric-label').textContent=`${metric.toUpperCase()} · 速度倍数`;
-      document.getElementById('chart-summary').innerHTML=currentGroup==='single' ? (metric==='p50' ? "单轴三类输入的中位耗时为 <strong>0.131–0.481 μs</strong>，求解速度为 Ruckig 的 <strong>1.12–2.14 倍</strong>；静止起停的中位耗时降低约 <strong>53%</strong>。" : '单轴三类输入的 P99 为 <strong>0.261–0.701 μs</strong>，所测三类输入均低于 Ruckig。') : `本组 2–6 轴求解速度为 Ruckig 的 <strong>${Math.min(...ratios).toFixed(2)}–${Math.max(...ratios).toFixed(2)} 倍</strong>，${metric==='p50'?'中位':'P99'}耗时降低 <strong>${Math.min(...reductions).toFixed(1)}%–${Math.max(...reductions).toFixed(1)}%</strong>。`;
+      document.getElementById('chart-summary').innerHTML=currentGroup==='single' ? (metric==='p50' ? "单轴三类输入的中位耗时为 <strong>0.131–0.461 μs</strong>，求解速度为 Ruckig 的 <strong>1.15–2.14 倍</strong>；静止起停的中位耗时降低约 <strong>53%</strong>。" : '单轴三类输入的 P99 为 <strong>0.151–0.621 μs</strong>，所测三类输入均低于 Ruckig。') : `本组 2–6 轴求解速度为 Ruckig 的 <strong>${Math.min(...ratios).toFixed(2)}–${Math.max(...ratios).toFixed(2)} 倍</strong>，${metric==='p50'?'中位':'P99'}耗时降低 <strong>${Math.min(...reductions).toFixed(1)}%–${Math.max(...reductions).toFixed(1)}%</strong>。`;
     }
     document.querySelectorAll('[data-metric]').forEach(button=>button.addEventListener('click',()=>{currentMetric=button.dataset.metric;render();}));
     document.querySelectorAll('[data-group]').forEach(button=>button.addEventListener('click',()=>{currentGroup=button.dataset.group;render();}));
