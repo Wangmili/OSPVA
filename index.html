@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="OSPVA 原生 C++ 实时运动轨迹生成库。输入当前状态、目标与速度、加速度、jerk约束，输出可采样轨迹和多轴同步时间，支持运动中接续与在线目标更新。"><meta name="theme-color" content="#f6f8fc"><meta name="color-scheme" content="light"><title>OSPVA · 实时轨迹生成与多轴同步</title><link rel="icon" href="assets/design/ospva-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/design/site.css?v=20261205-applications-text"><link rel="preload" as="font" href="assets/design/Manrope-Variable.ttf" type="font/ttf" crossorigin></head><body>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="OSPVA 原生 C++ 实时运动轨迹生成库。输入当前状态、目标与速度、加速度、jerk约束，输出可采样轨迹和多轴同步时间，支持运动中接续与在线目标更新。"><meta name="theme-color" content="#f6f8fc"><meta name="color-scheme" content="light"><title>OSPVA · 实时轨迹生成与多轴同步</title><link rel="icon" href="assets/design/ospva-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/design/site.css?v=application-line-art"><link rel="preload" as="font" href="assets/design/Manrope-Variable.ttf" type="font/ttf" crossorigin></head><body>
 <a class="skip-link" href="#main">跳转到内容</a>
 <header><nav class="wrap nav" aria-label="主导航"><a class="brand" href="#" aria-label="OSPVA 首页"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M2 25C9 25 10 7 18 7s9 18 16 18" fill="none" stroke="currentColor" stroke-width="3"/><path d="M2 18C9 18 10 3 18 3s9 15 16 15" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".45"/></svg><span>OSPVA</span></a><div class="nav-links"><a href="#capabilities">功能</a><a href="#applications">应用</a><a href="#performance">性能</a><a class="desktop-link" href="#trajectories">轨迹</a></div><a class="nav-cta" href="#playground">在线体验</a></nav></header><main id="main" class="wrap">
 <section class="hero" aria-labelledby="hero-title">
@@ -20,26 +20,65 @@
   </div>
   <ul class="application-grid" role="list">
     <li class="application-card">
+      <svg class="application-illustration" viewBox="0 0 144 64" aria-hidden="true" focusable="false">
+        <path d="M22 42H122M22 51H122M30 42v9m84-9v9" />
+        <rect x="31" y="29" width="25" height="13" rx="2" />
+        <rect class="application-guide" x="88" y="29" width="25" height="13" rx="2" />
+        <path class="application-accent" d="M43.5 22v-7h57v7m-4-4 4 4 4-4" />
+          </svg>
       <h3>定位平台的点到点运动</h3>
       <p>为直线模组和多轴定位平台生成点到点轨迹，让各轴平滑移动、同步到达目标位置。</p>
     </li>
     <li class="application-card">
+      <svg class="application-illustration" viewBox="0 0 144 64" aria-hidden="true" focusable="false">
+        <rect x="20" y="22" width="34" height="22" rx="3" />
+        <path d="m26 34 5-5 5 4 6-5 5 5" />
+        <path class="application-guide" d="M54 33h25" />
+        <path class="application-accent" d="M79 33c12 0 12-14 24-14h17M79 33c12 0 12 14 24 14h17" />
+        <circle cx="79" cy="33" r="3" />
+        <circle cx="120" cy="19" r="3" /><circle cx="120" cy="47" r="3" />
+          </svg>
       <h3>具身智能的动作接续</h3>
       <p>当 VLA 模型等上层系统给出新的关节目标时，OSPVA 从当前运动状态生成平滑的接续轨迹。</p>
     </li>
     <li class="application-card">
+      <svg class="application-illustration" viewBox="0 0 144 64" aria-hidden="true" focusable="false">
+        <path d="M24 52h30M30 52v-7h18v7M39 45V33m5-7 18-11m10-1 19 10m5 5v6m-10 0h20m-20 0v7m20-7v7" />
+        <circle cx="39" cy="29" r="5" /><circle cx="67" cy="13" r="5" /><circle cx="96" cy="24" r="5" />
+        <path class="application-accent" d="M91 45h10v7H91z" />
+        <path d="M79 52h34" />
+          </svg>
       <h3>机械臂抓取与装配</h3>
       <p>在抓取、搬运和装配动作之间，按各关节的限值生成轨迹，让各关节同步到达给定目标。</p>
     </li>
     <li class="application-card">
+      <svg class="application-illustration" viewBox="0 0 144 64" aria-hidden="true" focusable="false">
+        <path class="application-guide" d="M63 37c18 0 26-18 45-18" />
+        <path class="application-accent" d="M21 48c19 0 23-11 42-11h48" />
+        <circle cx="21" cy="48" r="3" /><circle cx="63" cy="37" r="3" />
+        <circle class="application-guide" cx="112" cy="19" r="4" />
+        <circle class="application-accent" cx="116" cy="37" r="5" />
+          </svg>
       <h3>在线目标更新</h3>
       <p>接收视觉定位或遥操作给出的新目标，从当前运动状态直接接续，适用于传送带抓取与运动中的目标修正。</p>
     </li>
     <li class="application-card">
+      <svg class="application-illustration" viewBox="0 0 144 64" aria-hidden="true" focusable="false">
+        <path class="application-guide" d="M26 42h30m32 0h30" />
+        <rect x="60" y="35" width="24" height="16" rx="2" />
+        <path class="application-accent" d="M26 42c24 0 23-24 46-24s22 24 46 24" />
+        <circle cx="26" cy="42" r="3" /><circle cx="118" cy="42" r="3" />
+          </svg>
       <h3>动态避障协同</h3>
       <p>上层规划器给出候选绕行目标，OSPVA 快速生成接续轨迹，再由上层完成整段碰撞检查。</p>
     </li>
     <li class="application-card">
+      <svg class="application-illustration" viewBox="0 0 144 64" aria-hidden="true" focusable="false">
+        <path d="M23 13v36h99M42 49v4m20-4v4m20-4v4m20-4v4" />
+        <path class="application-guide" d="M102 16v33" />
+        <path class="application-accent" d="M27 23h20c24 0 28 26 55 26h14" />
+        <circle class="application-accent" cx="102" cy="49" r="3" />
+          </svg>
       <h3>设备节拍与平滑停车</h3>
       <p>按工序节拍设置多轴同步时间下限。给定停车目标后，可生成终点速度、加速度均为零的平滑轨迹。</p>
     </li>
