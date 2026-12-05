@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="OSPVA 原生 C++ 实时运动轨迹生成库。输入当前状态、目标与速度、加速度、jerk约束，输出可采样轨迹和多轴同步时间，面向机器人、精密设备及具身智能运动执行。"><meta name="theme-color" content="#f6f8fc"><meta name="color-scheme" content="light"><title>OSPVA · 实时轨迹生成与多轴同步</title><link rel="icon" href="assets/design/ospva-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/design/site.css?v=20261205-applications-text"><link rel="preload" as="font" href="assets/design/Manrope-Variable.ttf" type="font/ttf" crossorigin></head><body>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="OSPVA 原生 C++ 实时运动轨迹生成库。输入当前状态、目标与速度、加速度、jerk约束，输出可采样轨迹和多轴同步时间，支持运动中接续与在线目标更新。"><meta name="theme-color" content="#f6f8fc"><meta name="color-scheme" content="light"><title>OSPVA · 实时轨迹生成与多轴同步</title><link rel="icon" href="assets/design/ospva-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/design/site.css?v=20261205-applications-text"><link rel="preload" as="font" href="assets/design/Manrope-Variable.ttf" type="font/ttf" crossorigin></head><body>
 <a class="skip-link" href="#main">跳转到内容</a>
 <header><nav class="wrap nav" aria-label="主导航"><a class="brand" href="#" aria-label="OSPVA 首页"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M2 25C9 25 10 7 18 7s9 18 16 18" fill="none" stroke="currentColor" stroke-width="3"/><path d="M2 18C9 18 10 3 18 3s9 15 16 15" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".45"/></svg><span>OSPVA</span></a><div class="nav-links"><a href="#capabilities">功能</a><a href="#applications">应用</a><a href="#performance">性能</a><a class="desktop-link" href="#trajectories">轨迹</a></div><a class="nav-cta" href="#playground">在线体验</a></nav></header><main id="main" class="wrap">
 <section class="hero" aria-labelledby="hero-title">
@@ -14,22 +14,22 @@
 <section id="applications" aria-labelledby="applications-title">
   <div class="section-top">
     <div>
-      <h2 id="applications-title">从晶圆定位到机器人操作</h2>
-      <p>在任务目标与设备控制之间，OSPVA 负责把指令变成连续运动。</p>
+      <h2 id="applications-title">实时轨迹生成的应用场景</h2>
+      <p>上层系统给出运动目标，OSPVA 按各轴的速度、加速度和 Jerk 限值生成轨迹，由控制器采样执行。</p>
     </div>
   </div>
   <ul class="application-grid" role="list">
     <li class="application-card">
-      <h3>光刻与精密定位</h3>
-      <p>为光刻机运动台、晶圆检测平台和精密装配生成点到点轨迹，让各轴平滑移动、同步到位。</p>
+      <h3>定位平台的点到点运动</h3>
+      <p>为直线模组和多轴定位平台生成点到点轨迹，让各轴平滑移动、同步到达目标位置。</p>
     </li>
     <li class="application-card">
-      <h3>具身智能与 VLA</h3>
-      <p>把视觉、语言与动作（VLA）模型给出的目标转换为关节指令，再用 OSPVA 从当前运动状态生成平滑轨迹。</p>
+      <h3>具身智能的动作接续</h3>
+      <p>当 VLA 模型等上层系统给出新的关节目标时，OSPVA 从当前运动状态生成平滑的接续轨迹。</p>
     </li>
     <li class="application-card">
       <h3>机械臂抓取与装配</h3>
-      <p>按各关节的独立限值规划轨迹，同步完成抓取、搬运和装配，让连续动作平稳衔接。</p>
+      <p>在抓取、搬运和装配动作之间，按各关节的限值生成轨迹，让各关节同步到达给定目标。</p>
     </li>
     <li class="application-card">
       <h3>在线目标更新</h3>
