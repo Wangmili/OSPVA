@@ -62,12 +62,12 @@
       let lo=Math.min(...vals),hi=Math.max(...vals);const pad=(hi-lo||Math.max(1,Math.abs(hi)))*.13;lo-=pad;hi+=pad;
       const y=v=>U+(hi-v)/(hi-lo)*(H-U-B);
       let grid='';
-      for(let i=0;i<=4;i++){const val=lo+(hi-lo)*i/4,Y=y(val);grid+=`<path d="M${L} ${Y}H${W-R}" stroke="#2b3b47"/><text x="${L-8}" y="${Y+5}" text-anchor="end" fill="#a8bac5" font-size="14">${Math.abs(val)>=10000?val.toExponential(0):Number(val.toPrecision(3))}</text>`;}
-      for(let i=0;i<=4;i++){const t=latest.duration*i/4;grid+=`<text x="${latest.duration===0?L+i*(W-L-R)/4:x(t)}" y="${H-8}" text-anchor="middle" fill="#a8bac5" font-size="14">${Number(t.toPrecision(3))}</text>`;}
-      const bounds=limit[k]===null?'':[-limit[k],limit[k]].map(v=>`<path d="M${L} ${y(v)}H${W-R}" stroke="#7396b0" stroke-dasharray="5 5"/>`).join('');
+      for(let i=0;i<=4;i++){const val=lo+(hi-lo)*i/4,Y=y(val);grid+=`<path d="M${L} ${Y}H${W-R}" stroke="#d9e1ed"/><text x="${L-8}" y="${Y+5}" text-anchor="end" fill="#53647c" font-size="14">${Math.abs(val)>=10000?val.toExponential(0):Number(val.toPrecision(3))}</text>`;}
+      for(let i=0;i<=4;i++){const t=latest.duration*i/4;grid+=`<text x="${latest.duration===0?L+i*(W-L-R)/4:x(t)}" y="${H-8}" text-anchor="middle" fill="#53647c" font-size="14">${Number(t.toPrecision(3))}</text>`;}
+      const bounds=limit[k]===null?'':[-limit[k],limit[k]].map(v=>`<path d="M${L} ${y(v)}H${W-R}" stroke="#9aaecb" stroke-dasharray="5 5"/>`).join('');
       const d=latest.rows.map((r,i)=>`${i?'L':'M'}${x(r[0]).toFixed(3)} ${y(r[k+1]).toFixed(3)}`).join(' ');
-      const color=['#c4f36a','#68cbb0','#86a5d6'][k];
-      return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="实时生成的单轴${label}曲线，横轴时间单位为秒"><text x="${L}" y="19" fill="#f0f5f5" font-size="16">${label}</text><text x="${W-R}" y="19" text-anchor="end" fill="#a8bac5" font-size="14">时间 / s</text>${grid}${bounds}<path d="${d}" fill="none" stroke="${color}" stroke-width="2.5"/><circle cx="${x(latest.duration)}" cy="${y(latest.rows.at(-1)[k+1])}" r="3" fill="${color}"/><line class="demo-cursor" y1="${U}" y2="${H-B}" stroke="#f0f5f5" stroke-dasharray="3 4"/></svg>`;
+      const color=['#215cdb','#087f86','#c55535'][k];
+      return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="实时生成的单轴${label}曲线，横轴时间单位为秒"><text x="${L}" y="19" fill="#15243b" font-size="16">${label}</text><text x="${W-R}" y="19" text-anchor="end" fill="#53647c" font-size="14">时间 / s</text>${grid}${bounds}<path d="${d}" fill="none" stroke="${color}" stroke-width="2.5"/><circle cx="${x(latest.duration)}" cy="${y(latest.rows.at(-1)[k+1])}" r="3" fill="${color}"/><line class="demo-cursor" y1="${U}" y2="${H-B}" stroke="#15243b" stroke-dasharray="3 4"/></svg>`;
     }).join('');sample();
   }
   function sample(){
