@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="OSPVA 原生 C++ 实时轨迹生成库：支持速度、加速度与 Jerk 约束下的单轴规划和多轴时间同步。单轴中位规划耗时 0.12–0.43 μs；2–6 轴随机端点同步实测，求解速度为 Ruckig Community 的 2.47–3.20 倍。">
+  <meta name="description" content="OSPVA 原生 C++ 实时轨迹生成与多轴同步。2026-12-05 OSPVA PRO 对比 Ruckig Community 0.19.6：18 组单线程测试平均规划速度为 1.67–4.38 倍，提供真实轨迹与在线单轴体验。">
   <meta name="color-scheme" content="dark">
   <title>OSPVA · 微秒级轨迹生成，多轴同步到达</title>
   <style>
@@ -50,11 +50,11 @@
         <p class="eyebrow">实时轨迹生成 · 多轴时间同步</p>
         <h1>让多轴平滑到达，<br><span>让规划快至微秒。</span></h1>
         <p class="intro">OSPVA 是一款<strong>原生 C++ 运动轨迹生成库</strong>。输入各轴的起终位置、速度、加速度，以及速度、加速度和 jerk（加加速度）上限，即可生成平滑的 S 曲线轨迹，让多个关节在同一时刻到达各自目标，并支持从当前运动状态接续到新的目标。</p>
-        <p class="lead-proof">单轴中位规划耗时 <strong>0.12–0.43 μs</strong><br>2–6 轴随机端点同步实测<br>求解速度为 Ruckig Community 的 <strong>2.47–3.20 倍</strong></p>
+        <p class="lead-proof">OSPVA PRO 单轴平均规划耗时 <strong>0.114–0.327 μs</strong><br>1–6 轴、18 组同机单线程实测<br>平均求解速度为 Ruckig Community 的 <strong>1.67–4.38 倍</strong></p>
         <div class="actions"><a class="button" href="#performance">查看速度优势</a><a class="button secondary" href="#playground">立即在线体验</a></div>
         <p class="hero-caption">速度 / 加速度 / Jerk 约束 · 非零起终状态 · 单轴与多轴</p>
       </div>
-      <div class="motion" role="img" aria-label="多轴时间同步示意：三条轨迹在同一时刻到达各自目标。下方为六轴随机端点完整规划实测 P50，2.234 微秒。">
+      <div class="motion" role="img" aria-label="多轴时间同步示意：三条轨迹在同一时刻到达各自目标。下方为 OSPVA PRO 六轴随机端点、固定约束完整规划实测平均耗时，1.200 微秒。">
         <div class="visual-title"><b>不同关节，一个到达时刻。</b><span>同步轨迹示意</span></div>
         <svg viewBox="0 0 440 240" fill="none" aria-hidden="true">
           <g stroke="#35483d" stroke-opacity=".6"><path d="M30 35H410M30 85H410M30 135H410M30 185H410"/><path d="M30 15V210M125 15V210M220 15V210M315 15V210M410 15V210"/></g>
@@ -66,14 +66,14 @@
           <g fill="#a8bac5" font-family="sans-serif" font-size="12"><text x="30" y="231">当前状态</text><text x="338" y="231">共同完成时间</text></g>
         </svg>
         <p class="motion-caption">每轴独立目标与约束，统一完成时间。</p>
-        <div class="visual-bottom"><strong>2.234 <small>μs</small></strong><span>6 轴随机端点<br>完整同步规划 · P50</span></div>
+        <div class="visual-bottom"><strong>1.200 <small>μs</small></strong><span>PRO · 6 轴随机端点<br>固定约束 · 平均耗时</span></div>
       </div>
     </div>
 
-    <div class="metrics" aria-label="与 Ruckig Community 对比的 P50 求解速度倍数">
-      <div class="metric"><span class="number">0.120<em>μs</em></span><p>单轴静止起停 · P50</p><small>Ruckig 0.280 μs · 求解速度 2.33 倍</small></div>
-      <div class="metric"><span class="number">2.83<em>×</em></span><p>6 轴随机运动端点</p><small>2.234 μs 对比 6.321 μs</small></div>
-      <div class="metric"><span class="number">2.94<em>×</em></span><p>6 轴静止起停</p><small>0.791 μs 对比 2.324 μs</small></div>
+    <div class="metrics" aria-label="OSPVA PRO 原生单线程测试结果">
+      <div class="metric"><span class="number">0.114<em>μs</em></span><p>PRO 单轴静止起停 · 平均</p><small>Ruckig 0.230 μs · 平均速度 2.03 倍</small></div>
+      <div class="metric"><span class="number">4.38<em>×</em></span><p>PRO 6 轴随机端点 · 固定约束</p><small>平均 1.200 μs 对比 5.261 μs</small></div>
+      <div class="metric"><span class="number">18 / 18</span><p>平均耗时与 P99 均更低</p><small>2026-12-05 · 共同输入均规划成功</small></div>
     </div>
 
     <section id="capabilities" aria-labelledby="capabilities-title">
@@ -120,7 +120,7 @@
       <div class="section-top"><div><p class="eyebrow">TRY OSPVA LIVE</p><h2 id="demo-title">输入你的条件，立即生成单轴轨迹。</h2><p>设置起终位置、速度、加速度和三阶运动约束，亲自体验 OSPVA 的实际规划结果。</p></div><span class="pill">在线单轴体验</span></div>
       <div class="chart-panel demo-panel">
         <div class="demo-layout">
-          <form id="demo-form" class="demo-form"><fieldset><legend>起始状态</legend><div class="demo-fields"><label for="demo-p0">位置 p₀<input id="demo-p0" name="p0" type="number" step="any" min="-1000000" max="1000000" value="0" required></label><label for="demo-v0">速度 v₀<input id="demo-v0" name="v0" type="number" step="any" min="-1000000" max="1000000" value="0" required></label><label for="demo-a0">加速度 a₀<input id="demo-a0" name="a0" type="number" step="any" min="-1000000" max="1000000" value="0" required></label></div></fieldset><fieldset><legend>终止状态</legend><div class="demo-fields"><label for="demo-pf">位置 p₁<input id="demo-pf" name="pf" type="number" step="any" min="-1000000" max="1000000" value="10" required></label><label for="demo-vf">速度 v₁<input id="demo-vf" name="vf" type="number" step="any" min="-1000000" max="1000000" value="0" required></label><label for="demo-af">加速度 a₁<input id="demo-af" name="af" type="number" step="any" min="-1000000" max="1000000" value="0" required></label></div></fieldset><fieldset><legend>运动约束</legend><div class="demo-fields"><label for="demo-vmax">最大速度<input id="demo-vmax" name="vmax" type="number" step="any" min="0.000001" max="1000000" value="3" required></label><label for="demo-amax">最大加速度<input id="demo-amax" name="amax" type="number" step="any" min="0.000001" max="1000000" value="2" required></label><label for="demo-jmax">最大 Jerk<input id="demo-jmax" name="jmax" type="number" step="any" min="0.000001" max="1000000" value="4" required></label></div></fieldset><div class="demo-submit-block"><button id="demo-submit" class="button" type="submit" disabled>加载规划引擎…</button><p class="demo-hint">各约束为正负对称限幅。所有运动量使用一致的示例单位，时间单位为秒。</p><p id="demo-status" class="demo-status" role="status" aria-live="polite">正在准备在线规划引擎…</p></div></form>
+          <form id="demo-form" class="demo-form"><fieldset><legend>起始状态</legend><div class="demo-fields"><label for="demo-p0">位置 p₀<input id="demo-p0" name="p0" type="number" step="any" min="-1000000" max="1000000" value="0" required></label><label for="demo-v0">速度 v₀<input id="demo-v0" name="v0" type="number" step="any" min="-1000000" max="1000000" value="0" required></label><label for="demo-a0">加速度 a₀<input id="demo-a0" name="a0" type="number" step="any" min="-1000000" max="1000000" value="0" required></label></div></fieldset><fieldset><legend>终止状态</legend><div class="demo-fields"><label for="demo-pf">位置 p₁<input id="demo-pf" name="pf" type="number" step="any" min="-1000000" max="1000000" value="10" required></label><label for="demo-vf">速度 v₁<input id="demo-vf" name="vf" type="number" step="any" min="-1000000" max="1000000" value="0" required></label><label for="demo-af">加速度 a₁<input id="demo-af" name="af" type="number" step="any" min="-1000000" max="1000000" value="0" required></label></div></fieldset><fieldset><legend>运动约束</legend><div class="demo-fields"><label for="demo-vmax">最大速度<input id="demo-vmax" name="vmax" type="number" step="any" min="0.000001" max="1000000" value="3" required></label><label for="demo-amax">最大加速度<input id="demo-amax" name="amax" type="number" step="any" min="0.000001" max="1000000" value="2" required></label><label for="demo-jmax">最大 Jerk<input id="demo-jmax" name="jmax" type="number" step="any" min="0.000001" max="1000000" value="4" required></label></div></fieldset><div class="demo-submit-block"><button id="demo-submit" class="button" type="submit" disabled>加载规划引擎…</button><p class="demo-hint">此处为 OSPVA 基础版单轴引擎，各约束为正负对称限幅。所有运动量使用一致的示例单位，时间单位为秒。</p><p id="demo-status" class="demo-status" role="status" aria-live="polite">正在准备在线规划引擎…</p></div></form>
           <div id="demo-result" class="demo-output" hidden>
             <div class="demo-result-top"><div><h3>轨迹总时长</h3><strong id="demo-duration"></strong></div><a id="demo-csv" download="ospva-single-axis.csv">下载本次轨迹 CSV</a></div>
             <p id="demo-summary" class="demo-summary"></p>
@@ -137,22 +137,22 @@
     </section>
 
     <section id="performance" aria-labelledby="performance-title">
-      <div class="section-top"><div><p class="eyebrow">FASTER PLANNING, MEASURED</p><h2 id="performance-title">单轴亚微秒规划，多轴高效同步。</h2><p>相同输入、同机原生 C++、单线程，对比完整轨迹规划耗时。选择工况，直接看 OSPVA 与 Ruckig 的差距。</p></div><span class="pill">Ruckig Community 0.19.4</span></div>
+      <div class="section-top"><div><p class="eyebrow">FASTER PLANNING, MEASURED</p><h2 id="performance-title">单轴亚微秒规划，多轴高效同步。</h2><p>相同输入、同机原生 C++、单线程，对比完整轨迹规划耗时。2026-12-05 最新 OSPVA PRO 实测，覆盖 1–6 轴、18 组工况。</p></div><span class="pill">Ruckig Community 0.19.6</span></div>
       <div class="chart-panel">
-        <div class="group-switch" role="group" aria-label="选择对比工况"><button type="button" data-group="single" aria-pressed="true">单轴规划</button><button type="button" data-group="random" aria-pressed="false">多轴随机端点</button><button type="button" data-group="heterogeneous" aria-pressed="false">多轴不同约束</button><button type="button" data-group="rest" aria-pressed="false">多轴静止起停</button></div>
-        <div class="chart-top"><div class="legend"><span><i class="swatch" aria-hidden="true"></i>OSPVA</span><span><i class="swatch r" aria-hidden="true"></i>Ruckig Community</span></div><div class="switch" role="group" aria-label="耗时统计指标"><button type="button" data-metric="p50" aria-pressed="true">P50 中位耗时</button><button type="button" data-metric="p99" aria-pressed="false">P99 尾延迟</button></div></div>
+        <div class="group-switch" role="group" aria-label="选择对比工况"><button type="button" data-group="single" aria-pressed="true">单轴规划</button><button type="button" data-group="random" aria-pressed="false">多轴随机端点</button><button type="button" data-group="heterogeneous" aria-pressed="false">多轴变动约束</button><button type="button" data-group="rest" aria-pressed="false">多轴静止起停</button></div>
+        <div class="chart-top"><div class="legend"><span><i class="swatch" aria-hidden="true"></i>OSPVA PRO</span><span><i class="swatch r" aria-hidden="true"></i>Ruckig Community</span></div><div class="switch" role="group" aria-label="耗时统计指标"><button type="button" data-metric="mean" aria-pressed="true">平均耗时</button><button type="button" data-metric="p50" aria-pressed="false">P50 中位耗时</button><button type="button" data-metric="p99" aria-pressed="false">P99 尾延迟</button></div></div>
         <p class="group-desc" id="group-description">单轴完整规划：随机运动端点、每条输入变动约束、静止起停。原生 C++ 实测，不含浏览器通信与绘图耗时。</p>
         <div class="chart-hint"><span>完整规划耗时 / μs · 条形越短越快</span><span id="metric-label">P50 · 速度倍数</span></div>
         <div class="chart" id="chart" role="list" aria-label="单轴完整规划耗时对比"></div>
-        <div class="chart-footer" id="chart-summary" aria-live="polite">单轴三类输入的中位耗时为 <strong>0.120–0.431 μs</strong>，求解速度为 Ruckig 的 <strong>1.23–2.33 倍</strong>；静止起停的中位耗时降低约 <strong>57%</strong>。</div>
-        <noscript><style>.switch,.group-switch{display:none}</style><table style="width:100%;text-align:left"><caption>单轴完整规划耗时 P50（μs）</caption><tr><th>输入</th><th>OSPVA</th><th>Ruckig</th></tr><tr><td>随机端点</td><td>0.431</td><td>0.531</td></tr><tr><td>变动约束</td><td>0.381</td><td>0.541</td></tr><tr><td>静止起停</td><td>0.120</td><td>0.280</td></tr></table></noscript>
+        <div class="chart-footer" id="chart-summary" aria-live="polite">正在展示 2026-12-05 OSPVA PRO 实测数据。</div>
+<noscript><p><a href="benchmark-report.html">查看完整测试报告与静态表格</a></p></noscript>
       </div>
-      <p class="benchmark-caption">原生 C++ · 单线程 · 3 个种子 · P50 / P99 · 复用规划对象 · <a href="assets/benchmarks/single-axis.json">单轴测试数据</a> · <a href="assets/benchmarks/multi-axis.json">多轴测试数据</a></p>
+      <p class="benchmark-caption">PRO 原生 C++ · 单线程 · 108,000 组互异输入 · 每库 972,000 次计时调用 · <a href="benchmark-report.html">完整测试报告与条件</a> · <a href="assets/benchmarks/pro-20261205.json">本轮全部公开数据 JSON</a></p>
     </section>
 
 
     <section id="trajectories" aria-labelledby="trajectories-title">
-      <div class="section-top"><div><p class="eyebrow">REAL OUTPUT, NOT A SKETCH</p><h2 id="trajectories-title">三轴不同状态，同一时刻到达。</h2><p>以下曲线由当前 OSPVA C++ 动态库实际求解并采样生成。起终速度、加速度可非零，各轴采用独立约束。</p></div><span class="pill">共同完成时间 3.359430 s</span></div>
+      <div class="section-top"><div><p class="eyebrow">REAL OUTPUT, NOT A SKETCH</p><h2 id="trajectories-title">三轴不同状态，同一时刻到达。</h2><p>以下曲线由 OSPVA 基础版 C++ 动态库实际求解并采样生成。起终速度、加速度可非零，各轴采用独立约束。</p></div><span class="pill">共同完成时间 3.359430 s</span></div>
       <div class="chart-panel trajectory-panel">
         <div class="legend"><span><i class="swatch" style="background:#c4f36a"></i>轴 1</span><span><i class="swatch" style="background:#68cbb0"></i>轴 2</span><span><i class="swatch" style="background:#86a5d6"></i>轴 3</span></div>
         <div class="trajectory-controls"><label for="trajectory-time">查看时刻</label><input id="trajectory-time" type="range" min="0" max="1000" value="500" step="1"><output id="trajectory-time-label" for="trajectory-time"></output></div>
@@ -166,10 +166,10 @@
 
     <section id="engineering" aria-labelledby="engineering-title">
       <div class="engineering">
-        <div><p class="eyebrow">BUILT FOR YOUR CONTROLLER</p><h2 id="engineering-title">单线程跑出速度，<br>原生库直接集成。</h2><p class="summary">将更低的规划耗时转化为控制器的计算余量。规划在本地完成，可接入现有 C++ 运动控制工程。</p><div class="checks" aria-label="现有回归验证结果"><div class="check"><strong>20,000 组</strong><span>近边界输入回归无失败</span></div><div class="check"><strong>6,000 组</strong><span>各轴不同约束验证无失败</span></div></div></div>
+        <div><p class="eyebrow">BUILT FOR YOUR CONTROLLER</p><h2 id="engineering-title">单线程跑出速度，<br>原生库直接集成。</h2><p class="summary">将更低的规划耗时转化为控制器的计算余量。规划在本地完成，可接入现有 C++ 运动控制工程。</p><div class="checks" aria-label="现有回归验证结果"><div class="check"><strong>108,000 组</strong><span>PRO 与 Ruckig 共同输入均成功</span></div><div class="check"><strong>378,000 条</strong><span>PRO 单轴轨迹独立积分验证通过</span></div></div></div>
         <div class="integration-list"><article class="integration-item"><h3>C++17 · 原生动态库</h3><p>支持独立于界面的原生库集成；可在上方体验区直接验证单轴输入与实际轨迹。</p></article><article class="integration-item"><h3>可复用工作区</h3><p>复用规划缓冲区，减少控制循环中的重复分配，服务高频重复规划。</p></article><article class="integration-item"><h3>灵活集成 · 单线程与多线程</h3><p>可作为独立 C++ 库接入现有控制系统。默认采用单线程，亦提供可选 OpenMP 多线程入口。</p></article></div>
       </div>
-      <details class="method"><summary>测试条件与完整对比范围</summary><p><strong>计时环境：</strong>2026-12-01，AMD Ryzen 7 8745H，Linux 虚拟机，GCC 13.4，Release（-O3 -DNDEBUG），固定 CPU，单线程。对比对象为 Ruckig Community 0.19.4，不包含 Pro 版。</p><p><strong>统计方法：</strong>3 个种子，每组每种子 1,000 条输入，1,000 次预热，31 × 1,000 次计时，轮换调用顺序。计时包含完整规划，输入生成、结果采样与校验不计入耗时；展示各种子 P50、P99 的中位数。速度倍数 = Ruckig / OSPVA，耗时降幅 = 1 − OSPVA / Ruckig。</p><p><strong>对比范围：</strong>主图包含单轴三类输入，以及随机端点、各轴不同约束与静止起停的 2–6 轴工况。单轴直接调用 OSPVACore，返回固定大小的七段轨迹；对比 Ruckig&lt;1&gt;::calculate。多轴 OSPVA 复用同步工作区；Ruckig 复用规划与轨迹对象。单轴新增 9,000 条输入均通过端点、约束及规划时长一致性校验。完整测试还包含不可行时间间隙输入，其中两轴组 OSPVA / Ruckig 的 P50 为 1.964 / 1.854 μs。性能数值对应所列硬件、工况与接口；P99 表示第 99 百分位耗时。</p></details>
+      <details class="method"><summary>测试条件与完整对比范围</summary><p><strong>测试日期与版本：</strong>2026-12-05，OSPVA PRO 对比 Ruckig Community 0.19.6（未测试 Ruckig Pro）。AMD Ryzen 7 8745H，固定 CPU 0，单线程，GCC 13.4，Release -O3 -DNDEBUG，无 fast-math 或 LTO。</p><p><strong>统计方法：</strong>每场景 / 轴数有 3 个种子、共 6,000 条互异输入；9 轮、每输入计时 3 次，轮换两库执行顺序。平均、P50、P99 均取九轮对应统计量的中位数，并非混合全部样本后的百分位。每库合计 972,000 次计时调用。输入准备、独立积分与正确性检查不计时。</p><p><strong>接口与范围：</strong>PRO 单轴 plan_asymmetric，多轴 synchronize_asymmetric，返回对象的分配释放计入耗时；Ruckig 固定轴数 calculate，复用规划与轨迹对象。速度与加速度允许非对称，jerk 正负等幅，初始状态在可控域内；不含超限恢复、中间路径点或几何路径保持。浏览器体验与三轴示例仍为基础版，不用于复现 PRO 原生性能。</p><p><strong>结果核对：</strong>双方 108,000 组共同输入均成功，规划时长最大差 1.73×10⁻¹² s。PRO 的 378,000 条单轴轨迹均通过独立积分检查：位置 10⁻⁹、速度 10⁻⁸、加速度 10⁻¹⁰、约束超差 10⁻¹²。18 组平均、P50、P99 均更低，个别观测最大耗时仍高于参考库；本页结果不代表所有输入或硬实时最坏耗时保证。<a href="benchmark-report.html">查看完整报告</a>。</p></details>
     </section>
 
     <section id="integration" class="closing" aria-labelledby="integration-title"><div><h2 id="integration-title">先体验轨迹，再接入你的系统。</h2><p>OSPVA · 实时轨迹生成与多轴同步</p></div><div><div class="actions"><a class="button" href="#playground">在线生成单轴轨迹</a><a class="button secondary" href="https://github.com/Wangmili/OSPVA/issues">联系作者</a></div><p class="download-caption">原生 C++ 库集成 · 多轴同步方案咨询</p></div></section>
@@ -177,28 +177,8 @@
   <footer class="wrap"><p>OSPVA · Real-Time Trajectory Generation &amp; Synchronization</p><p><a href="https://github.com/Wangmili/OSPVA">GitHub 项目</a> · <a href="https://github.com/Wangmili/OSPVA/issues">体验反馈与商务联系</a></p></footer>
   <script>
     'use strict';
-    const measurements = {
-      single:{"name":"单轴完整规划","description":"单轴完整规划：随机运动端点、每条输入变动约束、静止起停。原生 C++ 实测，不含浏览器通信与绘图耗时。","rows":[{"group":"random","axes":1,"ospva":{"p50":0.431,"p99":0.602},"ruckig":{"p50":0.531,"p99":0.751},"label":"随机端点"},{"group":"heterogeneous","axes":1,"ospva":{"p50":0.381,"p99":0.631},"ruckig":{"p50":0.541,"p99":0.711},"label":"变动约束"},{"group":"rest","axes":1,"ospva":{"p50":0.12,"p99":0.15},"ruckig":{"p50":0.28,"p99":0.321},"label":"静止起停"}]},
-      random:{name:'随机运动端点',description:'随机设置起终速度、加速度，规划多轴同步运动。',rows:[
-        {axes:2,ospva:{p50:0.672,p99:2.905},ruckig:{p50:1.663,p99:3.055}},
-        {axes:3,ospva:{p50:0.892,p99:3.597},ruckig:{p50:2.855,p99:4.768}},
-        {axes:4,ospva:{p50:1.553,p99:4.277},ruckig:{p50:3.987,p99:6.451}},
-        {axes:5,ospva:{p50:1.893,p99:4.928},ruckig:{p50:5.068,p99:7.783}},
-        {axes:6,ospva:{p50:2.234,p99:6.240},ruckig:{p50:6.321,p99:10.188}}]},
-      heterogeneous:{name:'各轴不同约束',description:'每个关节采用不同的速度、加速度与 Jerk 上限，保持共同完成时间。',rows:[
-        {axes:2,ospva:{p50:0.631,p99:2.424},ruckig:{p50:1.643,p99:2.975}},
-        {axes:3,ospva:{p50:0.852,p99:2.865},ruckig:{p50:2.724,p99:4.348}},
-        {axes:4,ospva:{p50:1.292,p99:3.586},ruckig:{p50:3.796,p99:5.660}},
-        {axes:5,ospva:{p50:1.673,p99:4.187},ruckig:{p50:4.898,p99:7.273}},
-        {axes:6,ospva:{p50:1.873,p99:4.738},ruckig:{p50:5.940,p99:8.445}}]},
-      rest:{name:'静止起停',description:'各轴从静止出发并在目标位置静止，比较完整同步规划耗时。',rows:[
-        {axes:2,ospva:{p50:0.261,p99:0.381},ruckig:{p50:0.731,p99:0.882}},
-        {axes:3,ospva:{p50:0.410,p99:0.561},ruckig:{p50:1.112,p99:1.403}},
-        {axes:4,ospva:{p50:0.521,p99:0.762},ruckig:{p50:1.522,p99:2.083}},
-        {axes:5,ospva:{p50:0.651,p99:0.992},ruckig:{p50:1.913,p99:2.625}},
-        {axes:6,ospva:{p50:0.791,p99:1.502},ruckig:{p50:2.324,p99:3.406}}]}
-    };
-    let currentGroup='single',currentMetric='p50';
+    const measurements = {"single":{"name":"单轴完整规划","description":"OSPVA PRO 原生 C++ 单轴实测：静止起停、随机端点固定约束、随机端点变动约束。速度与加速度采用非对称限幅。","rows":[{"axes":1,"ospva":{"mean":0.3274369999999921,"p50":0.39,"p99":0.662},"ruckig":{"mean":0.5469104999999777,"p50":0.531,"p99":0.721},"label":"随机端点 · 固定约束"},{"axes":1,"ospva":{"mean":0.3193713333333278,"p50":0.37,"p99":0.621},"ruckig":{"mean":0.5452666666666466,"p50":0.531,"p99":0.701},"label":"随机端点 · 变动约束"},{"axes":1,"ospva":{"mean":0.11373816666666493,"p50":0.11,"p99":0.19},"ruckig":{"mean":0.2304761666666475,"p50":0.27,"p99":0.361},"label":"静止起停 · 变动约束"}]},"rest":{"name":"静止起停 · 变动约束","description":"静止起停 · 变动约束；2–6 轴时间同步，速度与加速度允许正负不等幅，jerk 正负等幅。","rows":[{"axes":2,"ospva":{"mean":0.2750078333333063,"p50":0.27,"p99":0.391},"ruckig":{"mean":0.7048220000000326,"p50":0.681,"p99":1.223}},{"axes":3,"ospva":{"mean":0.3881545000000238,"p50":0.381,"p99":0.531},"ruckig":{"mean":1.152750499999989,"p50":1.112,"p99":1.953}},{"axes":4,"ospva":{"mean":0.4993006666666662,"p50":0.491,"p99":0.962},"ruckig":{"mean":1.5572628333333303,"p50":1.503,"p99":2.455}},{"axes":5,"ospva":{"mean":0.6089868333333268,"p50":0.601,"p99":0.872},"ruckig":{"mean":1.9733033333333514,"p50":1.933,"p99":2.986}},{"axes":6,"ospva":{"mean":0.7138548333333565,"p50":0.702,"p99":0.972},"ruckig":{"mean":2.3947816666666735,"p50":2.354,"p99":3.547}}]},"random":{"name":"随机端点 · 固定约束","description":"随机端点 · 固定约束；2–6 轴时间同步，速度与加速度允许正负不等幅，jerk 正负等幅。","rows":[{"axes":2,"ospva":{"mean":0.6094935000000055,"p50":0.531,"p99":1.814},"ruckig":{"mean":1.5450263333333283,"p50":1.473,"p99":2.565}},{"axes":3,"ospva":{"mean":0.7629526666666778,"p50":0.671,"p99":2.004},"ruckig":{"mean":2.5133153333333262,"p50":2.445,"p99":3.937}},{"axes":4,"ospva":{"mean":0.9075499999999883,"p50":0.821,"p99":2.254},"ruckig":{"mean":3.40046183333333,"p50":3.346,"p99":5.109}},{"axes":5,"ospva":{"mean":1.0690618333333466,"p50":0.952,"p99":2.695},"ruckig":{"mean":4.340318666666654,"p50":4.278,"p99":6.352}},{"axes":6,"ospva":{"mean":1.199766833333331,"p50":1.092,"p99":2.956},"ruckig":{"mean":5.260682333333347,"p50":5.19,"p99":7.524}}]},"heterogeneous":{"name":"随机端点 · 变动约束","description":"随机端点 · 变动约束；2–6 轴时间同步，速度与加速度允许正负不等幅，jerk 正负等幅。","rows":[{"axes":2,"ospva":{"mean":0.6241643333333392,"p50":0.561,"p99":1.793},"ruckig":{"mean":1.548116500000007,"p50":1.492,"p99":2.555}},{"axes":3,"ospva":{"mean":0.8081406666666767,"p50":0.721,"p99":2.134},"ruckig":{"mean":2.5240719999999977,"p50":2.465,"p99":4.037}},{"axes":4,"ospva":{"mean":0.9884394999999973,"p50":0.892,"p99":2.435},"ruckig":{"mean":3.4616473333333326,"p50":3.406,"p99":5.17}},{"axes":5,"ospva":{"mean":1.170040166666673,"p50":1.072,"p99":2.975},"ruckig":{"mean":4.3743069999999955,"p50":4.328,"p99":6.241}},{"axes":6,"ospva":{"mean":1.3274779999999968,"p50":1.212,"p99":3.226},"ruckig":{"mean":5.324733166666659,"p50":5.27,"p99":7.494}}]}};
+    let currentGroup='single',currentMetric='mean';
     function render() {
       const group=measurements[currentGroup], metric=currentMetric;
       document.getElementById('chart').classList.toggle('single-axis',currentGroup==='single');
@@ -207,14 +187,14 @@
       const reductions=group.rows.map(row=>(1-row.ospva[metric]/row.ruckig[metric])*100);
       document.getElementById('chart').innerHTML=group.rows.map(row=>{
         const a=row.ospva[metric],b=row.ruckig[metric],ratio=b/a;
-        return `<div class="chart-row" role="listitem" aria-label="${row.label ? "1 轴 · "+row.label : row.axes+" 轴"}，OSPVA ${a.toFixed(3)} 微秒，Ruckig ${b.toFixed(3)} 微秒，求解速度 ${ratio.toFixed(2)} 倍"><div class="axis-label">${row.label || row.axes+" 轴"}</div><div class="tracks" aria-hidden="true"><div class="track"><span class="bar ospva" style="width:${a/maximum*70}%"></span><span class="value">${a.toFixed(3)}</span></div><div class="track"><span class="bar ruckig" style="width:${b/maximum*70}%"></span><span class="value">${b.toFixed(3)}</span></div></div><div class="gain" aria-hidden="true">${ratio.toFixed(2)}×<small>求解速度</small></div></div>`;
+        return `<div class="chart-row" role="listitem" aria-label="${row.label ? "1 轴 · "+row.label : row.axes+" 轴"}，OSPVA PRO ${a.toFixed(3)} 微秒，Ruckig ${b.toFixed(3)} 微秒，求解速度 ${ratio.toFixed(2)} 倍"><div class="axis-label">${row.label || row.axes+" 轴"}</div><div class="tracks" aria-hidden="true"><div class="track"><span class="bar ospva" style="width:${a/maximum*70}%"></span><span class="value">${a.toFixed(3)}</span></div><div class="track"><span class="bar ruckig" style="width:${b/maximum*70}%"></span><span class="value">${b.toFixed(3)}</span></div></div><div class="gain" aria-hidden="true">${ratio.toFixed(2)}×<small>求解速度</small></div></div>`;
       }).join('');
       document.querySelectorAll('[data-metric]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.metric===metric)));
       document.querySelectorAll('[data-group]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.group===currentGroup)));
       document.getElementById('chart').setAttribute('aria-label',`${group.name}耗时对比`);
       document.getElementById('group-description').textContent=group.description;
-      document.getElementById('metric-label').textContent=`${metric.toUpperCase()} · 速度倍数`;
-      document.getElementById('chart-summary').innerHTML=currentGroup==='single' ? (metric==='p50' ? "单轴三类输入的中位耗时为 <strong>0.120–0.431 μs</strong>，求解速度为 Ruckig 的 <strong>1.23–2.33 倍</strong>；静止起停的中位耗时降低约 <strong>57%</strong>。" : '单轴三类输入的 P99 为 <strong>0.150–0.631 μs</strong>，所测三类输入均低于 Ruckig。') : `本组 2–6 轴求解速度为 Ruckig 的 <strong>${Math.min(...ratios).toFixed(2)}–${Math.max(...ratios).toFixed(2)} 倍</strong>，${metric==='p50'?'中位':'P99'}耗时降低 <strong>${Math.min(...reductions).toFixed(1)}%–${Math.max(...reductions).toFixed(1)}%</strong>。`;
+      document.getElementById('metric-label').textContent=`${metric==='mean'?'平均':metric.toUpperCase()} · 速度倍数`;
+      document.getElementById('chart-summary').innerHTML=`本组 ${currentGroup==='single'?'单轴三类输入':'2–6 轴'}的 ${metric==='mean'?'平均':metric.toUpperCase()} 耗时降低 <strong>${Math.min(...reductions).toFixed(1)}%–${Math.max(...reductions).toFixed(1)}%</strong>，求解速度为 Ruckig Community 的 <strong>${Math.min(...ratios).toFixed(2)}–${Math.max(...ratios).toFixed(2)} 倍</strong>。`;
     }
     document.querySelectorAll('[data-metric]').forEach(button=>button.addEventListener('click',()=>{currentMetric=button.dataset.metric;render();}));
     document.querySelectorAll('[data-group]').forEach(button=>button.addEventListener('click',()=>{currentGroup=button.dataset.group;render();}));

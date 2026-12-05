@@ -1,0 +1,450 @@
+{
+  "date": "2026-12-05",
+  "reference": {
+    "edition": "Community",
+    "version": "0.19.6",
+    "commit": "4b30fdc917360740092b6a07baa263876d9ba15d",
+    "library_sha256": "fb924d8c0b404a32b09b16e12f98a3475133963393a58d940046ebaaf9265c08"
+  },
+  "environment": {
+    "compiler": "g++ (Ubuntu 13.4.0-6ubuntu1~22~ppa2) 13.4.0",
+    "optimization": "Release -O3 -DNDEBUG; no fast-math, no LTO",
+    "cpu": "AMD Ryzen 7 8745H",
+    "affinity": 0,
+    "threads": 1
+  },
+  "unique_timing_inputs": 108000,
+  "timing_calls_per_library": 972000,
+  "groups": [
+    {
+      "scenario": 0,
+      "scene": "静止起停 · 变动约束",
+      "dof": 1,
+      "ospva_pro": {
+        "mean_us": 0.11373816666666493,
+        "p50_us": 0.11,
+        "p99_us": 0.19,
+        "p999_us": 0.23,
+        "observed_max_us": 3.176,
+        "calls": 54000
+      },
+      "ruckig": {
+        "mean_us": 0.2304761666666475,
+        "p50_us": 0.27,
+        "p99_us": 0.361,
+        "p999_us": 0.42,
+        "observed_max_us": 2.895,
+        "calls": 54000
+      },
+      "mean_speedup": 2.026374904935028,
+      "p99_speedup": 1.9
+    },
+    {
+      "scenario": 0,
+      "scene": "静止起停 · 变动约束",
+      "dof": 2,
+      "ospva_pro": {
+        "mean_us": 0.2750078333333063,
+        "p50_us": 0.27,
+        "p99_us": 0.391,
+        "p999_us": 0.47,
+        "observed_max_us": 4.499,
+        "calls": 54000
+      },
+      "ruckig": {
+        "mean_us": 0.7048220000000326,
+        "p50_us": 0.681,
+        "p99_us": 1.223,
+        "p999_us": 1.673,
+        "observed_max_us": 5.54,
+        "calls": 54000
+      },
+      "mean_speedup": 2.562916086633054,
+      "p99_speedup": 3.1278772378516626
+    },
+    {
+      "scenario": 0,
+      "scene": "静止起停 · 变动约束",
+      "dof": 3,
+      "ospva_pro": {
+        "mean_us": 0.3881545000000238,
+        "p50_us": 0.381,
+        "p99_us": 0.531,
+        "p999_us": 1.132,
+        "observed_max_us": 17.322,
+        "calls": 54000
+      },
+      "ruckig": {
+        "mean_us": 1.152750499999989,
+        "p50_us": 1.112,
+        "p99_us": 1.953,
+        "p999_us": 2.494,
+        "observed_max_us": 5.7,
+        "calls": 54000
+      },
+      "mean_speedup": 2.969823871679752,
+      "p99_speedup": 3.6779661016949152
+    },
+    {
+      "scenario": 0,
+      "scene": "静止起停 · 变动约束",
+      "dof": 4,
+      "ospva_pro": {
+        "mean_us": 0.4993006666666662,
+        "p50_us": 0.491,
+        "p99_us": 0.962,
+        "p999_us": 1.673,
+        "observed_max_us": 14.777,
+        "calls": 54000
+      },
+      "ruckig": {
+        "mean_us": 1.5572628333333303,
+        "p50_us": 1.503,
+        "p99_us": 2.455,
+        "p999_us": 3.707,
+        "observed_max_us": 18.405,
+        "calls": 54000
+      },
+      "mean_speedup": 3.1188879512811885,
+      "p99_speedup": 2.551975051975052
+    },
+    {
+      "scenario": 0,
+      "scene": "静止起停 · 变动约束",
+      "dof": 5,
+      "ospva_pro": {
+        "mean_us": 0.6089868333333268,
+        "p50_us": 0.601,
+        "p99_us": 0.872,
+        "p999_us": 1.533,
+        "observed_max_us": 12.033,
+        "calls": 54000
+      },
+      "ruckig": {
+        "mean_us": 1.9733033333333514,
+        "p50_us": 1.933,
+        "p99_us": 2.986,
+        "p999_us": 4.228,
+        "observed_max_us": 19.106,
+        "calls": 54000
+      },
+      "mean_speedup": 3.240305414375471,
+      "p99_speedup": 3.4243119266055047
+    },
+    {
+      "scenario": 0,
+      "scene": "静止起停 · 变动约束",
+      "dof": 6,
+      "ospva_pro": {
+        "mean_us": 0.7138548333333565,
+        "p50_us": 0.702,
+        "p99_us": 0.972,
+        "p999_us": 1.673,
+        "observed_max_us": 14.938,
+        "calls": 54000
+      },
+      "ruckig": {
+        "mean_us": 2.3947816666666735,
+        "p50_us": 2.354,
+        "p99_us": 3.547,
+        "p999_us": 4.799,
+        "observed_max_us": 18.866,
+        "calls": 54000
+      },
+      "mean_speedup": 3.35471801106144,
+      "p99_speedup": 3.6491769547325106
+    },
+    {
+      "scenario": 1,
+      "scene": "随机起终状态 · 固定约束",
+      "dof": 1,
+      "ospva_pro": {
+        "mean_us": 0.3274369999999921,
+        "p50_us": 0.39,
+        "p99_us": 0.662,
+        "p999_us": 1.052,
+        "observed_max_us": 17.543,
+        "calls": 54000
+      },
+      "ruckig": {
+        "mean_us": 0.5469104999999777,
+        "p50_us": 0.531,
+        "p99_us": 0.721,
+        "p999_us": 1.322,
+        "observed_max_us": 8.806,
+        "calls": 54000
+      },
+      "mean_speedup": 1.670277030390551,
+      "p99_speedup": 1.0891238670694863
+    },
+    {
+      "scenario": 1,
+      "scene": "随机起终状态 · 固定约束",
+      "dof": 2,
+      "ospva_pro": {
+        "mean_us": 0.6094935000000055,
+        "p50_us": 0.531,
+        "p99_us": 1.814,
+        "p999_us": 2.305,
+        "observed_max_us": 16.091,
+        "calls": 54000
+      },
+      "ruckig": {
+        "mean_us": 1.5450263333333283,
+        "p50_us": 1.473,
+        "p99_us": 2.565,
+        "p999_us": 3.437,
+        "observed_max_us": 13.305,
+        "calls": 54000
+      },
+      "mean_speedup": 2.5349348817227986,
+      "p99_speedup": 1.4140022050716647
+    },
+    {
+      "scenario": 1,
+      "scene": "随机起终状态 · 固定约束",
+      "dof": 3,
+      "ospva_pro": {
+        "mean_us": 0.7629526666666778,
+        "p50_us": 0.671,
+        "p99_us": 2.004,
+        "p999_us": 2.886,
+        "observed_max_us": 17.724,
+        "calls": 54000
+      },
+      "ruckig": {
+        "mean_us": 2.5133153333333262,
+        "p50_us": 2.445,
+        "p99_us": 3.937,
+        "p999_us": 5.33,
+        "observed_max_us": 15.84,
+        "calls": 54000
+      },
+      "mean_speedup": 3.2941956206981247,
+      "p99_speedup": 1.9645708582834331
+    },
+    {
+      "scenario": 1,
+      "scene": "随机起终状态 · 固定约束",
+      "dof": 4,
+      "ospva_pro": {
+        "mean_us": 0.9075499999999883,
+        "p50_us": 0.821,
+        "p99_us": 2.254,
+        "p999_us": 3.276,
+        "observed_max_us": 15.179,
+        "calls": 54000
+      },
+      "ruckig": {
+        "mean_us": 3.40046183333333,
+        "p50_us": 3.346,
+        "p99_us": 5.109,
+        "p999_us": 6.191,
+        "observed_max_us": 18.054,
+        "calls": 54000
+      },
+      "mean_speedup": 3.7468589425743746,
+      "p99_speedup": 2.266637089618456
+    },
+    {
+      "scenario": 1,
+      "scene": "随机起终状态 · 固定约束",
+      "dof": 5,
+      "ospva_pro": {
+        "mean_us": 1.0690618333333466,
+        "p50_us": 0.952,
+        "p99_us": 2.695,
+        "p999_us": 3.877,
+        "observed_max_us": 16.912,
+        "calls": 54000
+      },
+      "ruckig": {
+        "mean_us": 4.340318666666654,
+        "p50_us": 4.278,
+        "p99_us": 6.352,
+        "p999_us": 7.815,
+        "observed_max_us": 23.975,
+        "calls": 54000
+      },
+      "mean_speedup": 4.059932298895652,
+      "p99_speedup": 2.3569573283859
+    },
+    {
+      "scenario": 1,
+      "scene": "随机起终状态 · 固定约束",
+      "dof": 6,
+      "ospva_pro": {
+        "mean_us": 1.199766833333331,
+        "p50_us": 1.092,
+        "p99_us": 2.956,
+        "p999_us": 4.128,
+        "observed_max_us": 32.742,
+        "calls": 54000
+      },
+      "ruckig": {
+        "mean_us": 5.260682333333347,
+        "p50_us": 5.19,
+        "p99_us": 7.524,
+        "p999_us": 8.747,
+        "observed_max_us": 23.214,
+        "calls": 54000
+      },
+      "mean_speedup": 4.384753926492126,
+      "p99_speedup": 2.5453315290933696
+    },
+    {
+      "scenario": 2,
+      "scene": "随机起终状态 · 变动约束",
+      "dof": 1,
+      "ospva_pro": {
+        "mean_us": 0.3193713333333278,
+        "p50_us": 0.37,
+        "p99_us": 0.621,
+        "p999_us": 0.751,
+        "observed_max_us": 3.527,
+        "calls": 54000
+      },
+      "ruckig": {
+        "mean_us": 0.5452666666666466,
+        "p50_us": 0.531,
+        "p99_us": 0.701,
+        "p999_us": 1.072,
+        "observed_max_us": 9.378,
+        "calls": 54000
+      },
+      "mean_speedup": 1.7073124909979065,
+      "p99_speedup": 1.1288244766505635
+    },
+    {
+      "scenario": 2,
+      "scene": "随机起终状态 · 变动约束",
+      "dof": 2,
+      "ospva_pro": {
+        "mean_us": 0.6241643333333392,
+        "p50_us": 0.561,
+        "p99_us": 1.793,
+        "p999_us": 2.464,
+        "observed_max_us": 4.92,
+        "calls": 54000
+      },
+      "ruckig": {
+        "mean_us": 1.548116500000007,
+        "p50_us": 1.492,
+        "p99_us": 2.555,
+        "p999_us": 3.817,
+        "observed_max_us": 18.555,
+        "calls": 54000
+      },
+      "mean_speedup": 2.4803027301036518,
+      "p99_speedup": 1.4249860568878976
+    },
+    {
+      "scenario": 2,
+      "scene": "随机起终状态 · 变动约束",
+      "dof": 3,
+      "ospva_pro": {
+        "mean_us": 0.8081406666666767,
+        "p50_us": 0.721,
+        "p99_us": 2.134,
+        "p999_us": 3.236,
+        "observed_max_us": 13.485,
+        "calls": 54000
+      },
+      "ruckig": {
+        "mean_us": 2.5240719999999977,
+        "p50_us": 2.465,
+        "p99_us": 4.037,
+        "p999_us": 5.01,
+        "observed_max_us": 21.31,
+        "calls": 54000
+      },
+      "mean_speedup": 3.1233077409790453,
+      "p99_speedup": 1.8917525773195878
+    },
+    {
+      "scenario": 2,
+      "scene": "随机起终状态 · 变动约束",
+      "dof": 4,
+      "ospva_pro": {
+        "mean_us": 0.9884394999999973,
+        "p50_us": 0.892,
+        "p99_us": 2.435,
+        "p999_us": 3.407,
+        "observed_max_us": 24.266,
+        "calls": 54000
+      },
+      "ruckig": {
+        "mean_us": 3.4616473333333326,
+        "p50_us": 3.406,
+        "p99_us": 5.17,
+        "p999_us": 6.513,
+        "observed_max_us": 23.354,
+        "calls": 54000
+      },
+      "mean_speedup": 3.5021337505566525,
+      "p99_speedup": 2.1232032854209444
+    },
+    {
+      "scenario": 2,
+      "scene": "随机起终状态 · 变动约束",
+      "dof": 5,
+      "ospva_pro": {
+        "mean_us": 1.170040166666673,
+        "p50_us": 1.072,
+        "p99_us": 2.975,
+        "p999_us": 4.068,
+        "observed_max_us": 13.676,
+        "calls": 54000
+      },
+      "ruckig": {
+        "mean_us": 4.3743069999999955,
+        "p50_us": 4.328,
+        "p99_us": 6.241,
+        "p999_us": 7.694,
+        "observed_max_us": 23.244,
+        "calls": 54000
+      },
+      "mean_speedup": 3.7385955838267986,
+      "p99_speedup": 2.09781512605042
+    },
+    {
+      "scenario": 2,
+      "scene": "随机起终状态 · 变动约束",
+      "dof": 6,
+      "ospva_pro": {
+        "mean_us": 1.3274779999999968,
+        "p50_us": 1.212,
+        "p99_us": 3.226,
+        "p999_us": 4.078,
+        "observed_max_us": 19.667,
+        "calls": 54000
+      },
+      "ruckig": {
+        "mean_us": 5.324733166666659,
+        "p50_us": 5.27,
+        "p99_us": 7.494,
+        "p999_us": 8.857,
+        "observed_max_us": 23.174,
+        "calls": 54000
+      },
+      "mean_speedup": 4.011164905683312,
+      "p99_speedup": 2.3230006199628024
+    }
+  ],
+  "duration_max_absolute_s": 1.7266188478970435e-12,
+  "reference_published_precision_pass": true,
+  "product": "OSPVA PRO",
+  "statistics": "Median of nine per-round statistics; not pooled percentiles.",
+  "scope": "Native C++; 1–6 axes; asymmetric velocity/acceleration bounds; equal-magnitude positive/negative jerk; initial states within controllable domain; no over-limit recovery.",
+  "interfaces": {
+    "ospva_pro": "plan_asymmetric / synchronize_asymmetric; returned-object allocation and destruction included",
+    "ruckig": "fixed-axis Ruckig<N>::calculate; planning and trajectory objects reused"
+  },
+  "validation": {
+    "both_success_rate": 1,
+    "axis_profiles_per_library": 378000,
+    "ospva_pro_position_tolerance": 1e-09,
+    "max_ospva_pro_position_error": 6.2886935242589814e-12,
+    "duration_max_absolute_s": 1.7266188478970435e-12
+  }
+}
