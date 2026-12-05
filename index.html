@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="OSPVA 原生 C++ 实时运动轨迹生成库。输入当前状态、目标与速度、加速度、jerk约束，输出可采样轨迹和多轴同步时间，面向机器人、精密设备及具身智能运动执行。"><meta name="theme-color" content="#f6f8fc"><meta name="color-scheme" content="light"><title>OSPVA · 实时轨迹生成与多轴同步</title><link rel="icon" href="assets/design/ospva-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/design/site.css?v=20261205-applications"><link rel="preload" as="font" href="assets/design/Manrope-Variable.ttf" type="font/ttf" crossorigin></head><body>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="OSPVA 原生 C++ 实时运动轨迹生成库。输入当前状态、目标与速度、加速度、jerk约束，输出可采样轨迹和多轴同步时间，面向机器人、精密设备及具身智能运动执行。"><meta name="theme-color" content="#f6f8fc"><meta name="color-scheme" content="light"><title>OSPVA · 实时轨迹生成与多轴同步</title><link rel="icon" href="assets/design/ospva-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/design/site.css?v=20261205-applications-text"><link rel="preload" as="font" href="assets/design/Manrope-Variable.ttf" type="font/ttf" crossorigin></head><body>
 <a class="skip-link" href="#main">跳转到内容</a>
 <header><nav class="wrap nav" aria-label="主导航"><a class="brand" href="#" aria-label="OSPVA 首页"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M2 25C9 25 10 7 18 7s9 18 16 18" fill="none" stroke="currentColor" stroke-width="3"/><path d="M2 18C9 18 10 3 18 3s9 15 16 15" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".45"/></svg><span>OSPVA</span></a><div class="nav-links"><a href="#capabilities">功能</a><a href="#applications">应用</a><a href="#performance">性能</a><a class="desktop-link" href="#trajectories">轨迹</a></div><a class="nav-cta" href="#playground">在线体验</a></nav></header><main id="main" class="wrap">
 <section class="hero" aria-labelledby="hero-title">
@@ -12,41 +12,64 @@
   <div class="capability-notes"><article><h3>运动中接续</h3><p>起终速度、加速度可以非零。接收到新目标时，用当前运动状态生成下一段轨迹。</p></article><article><h3>多轴时间同步</h3><p>每轴使用独立目标与约束，寻找共同可行的完成时间。也可设置完成时间下限。</p></article><article><h3>按设备能力限幅</h3><p>同时限制速度、加速度和 Jerk。PRO 支持正、负方向分别设置限值。</p></article></div>
 </section>
 <section id="applications" aria-labelledby="applications-title">
-  <div class="section-top"><div><p class="section-label">应用方向</p><h2 id="applications-title">连接智能决策与物理运动。</h2><p>从精密定位到机器人动作执行，OSPVA 作为运动生成层，接在目标规划与伺服控制之间。</p></div><span class="pill">系统集成场景</span></div>
-  <article class="application-row"><figure><img src="assets/design/precision-stage.svg" width="740" height="510" loading="lazy" alt="晶圆精密运动台示意：X、Y 方向位置指令进入伺服与反馈控制"></figure><div class="application-copy"><p class="section-label">精密运动与半导体设备</p><h3>为高精度定位，生成受约束的运动。</h3><p>面向光刻机运动台、晶圆检测平台与精密装配中的<strong>点到点定位和重定位</strong>，计算满足速度、加速度与 Jerk 限制的运动指令。</p><p>把轨迹的连续性和数值精度交给运动生成层，让控制系统专注于跟踪、反馈与稳定。</p><ul class="application-list"><li>起停平滑，支持运动中的目标修正</li><li>多轴统一完成时间，适配协同定位</li><li>可按控制周期采样位置、速度与加速度</li></ul><div class="precision-note"><strong>10⁻⁹</strong><span>本轮 PRO 测试的位置绝对误差检查阈值<br><small>数值误差按输入单位计，不等同于设备定位精度。</small></span></div></div></article>
-  <article class="application-row reverse"><figure><img src="assets/design/embodied-motion.svg" width="740" height="510" loading="lazy" alt="VLA上层策略给出动作目标，OSPVA生成平滑轨迹，机器人控制器采样执行的流程示意"></figure><div class="application-copy"><p class="section-label">具身智能与 VLA</p><h3>让模型给出的目标，变成连续运动。</h3><p>VLA（视觉—语言—动作）模型回答“下一步做什么”。OSPVA 可通过适配层接收关节目标，计算<strong>满足设备运动约束的连续轨迹</strong>，供控制器逐周期执行。</p><p>新目标到来时，从当前运动状态接续，适用于具身机械臂、遥操作与视觉引导的在线动作更新。</p><ul class="application-list"><li>承接关节目标与非零起终运动状态</li><li>平滑衔接目标变化，限制加速度变化快慢</li><li>协调多个关节在同一时刻到达</li></ul><p class="integration-scope">模型动作需先转换为适配的关节目标；感知、任务决策、碰撞检查和接触力控制由上层系统负责。</p></div></article>
-      <div class="application-grid">
-        <article class="application-card"><span class="application-tag">机械臂抓取与装配</span><h3>多个关节，协同完成动作。</h3><figure class="application-visual"><img src="assets/applications/robot-synchronization.svg" alt="机械臂在传送带抓取工件，多关节同步到达示意" width="640" height="320" loading="lazy" decoding="async"><figcaption>多关节协同运动示意</figcaption></figure><p>为各关节设置独立运动约束，生成同时到达目标的轨迹。适用于抓取、搬运、装配和多轴定位，让关节运动平滑衔接，减少急剧加速度变化。</p></article>
-        <article class="application-card"><span class="application-tag">在线目标更新</span><h3>不必先停下，再重新出发。</h3><figure class="application-visual"><img src="assets/applications/online-retargeting.svg" alt="从当前位置、速度与加速度接续到新目标，灰色虚线为原目标方向" width="640" height="320" loading="lazy" decoding="async"><figcaption>运动状态接续示意</figcaption></figure><p>以当前的位置、速度和加速度作为新起点，生成到最新目标的轨迹。可接入视觉定位、目标预测或操作指令，服务传送带抓取、目标位置修正与运动中改道。</p></article>
-        <article class="application-card"><span class="application-tag">动态避障协同</span><h3>新绕行目标，快速生成新轨迹。</h3><figure class="application-visual"><img src="assets/applications/obstacle-replanning.svg" alt="上层提供候选绕行目标，OSPVA 生成接续轨迹，再由上层检查整段碰撞" width="640" height="320" loading="lazy" decoding="async"><figcaption>避障系统集成示意，路径由上层确定</figcaption></figure><p>上层路径规划器提供候选绕行目标，OSPVA 将当前运动状态接续到新目标。碰撞检测模块检查生成的整段轨迹后，由控制器下发执行，形成动态重规划流程。</p></article>
-        <article class="application-card"><span class="application-tag">设备节拍与平滑停车</span><h3>跟随任务节拍，平滑改变动作。</h3><figure class="application-visual"><img src="assets/applications/smooth-stopping.svg" alt="三条示意速度曲线平滑降至零，在共同完成时间处对齐" width="640" height="320" loading="lazy" decoding="async"><figcaption>平滑停车示意，曲线不代表实测数据</figcaption></figure><p>多轴运动可设置共同完成时间的下限，配合工序节拍。控制器给定合适的停车位置后，可将终止速度与加速度设为零，生成受速度、加速度和 Jerk 限制的停车轨迹。</p></article>
-      </div>
-      <div class="application-flow" aria-label="机械臂在线重规划的系统集成示意">
-        <div class="application-flow-intro"><h3>从环境变化，到下一段运动。</h3><p>系统集成示意</p></div>
-        <ol class="application-steps">
-          <li><b>感知与决策</b><span>视觉、任务指令或障碍变化</span></li>
-          <li><b>上层路径规划</b><span>确定候选路径与目标状态</span></li>
-          <li class="application-ospva"><b>OSPVA 轨迹生成</b><span>当前状态接续 · 多轴同步</span></li>
-          <li><b>轨迹检查与执行</b><span>整段碰撞检查 · 控制器采样</span></li>
-        </ol>
-        <p class="application-scope">OSPVA 负责运动轨迹与时间同步；环境建模、几何路径搜索和碰撞检测由集成系统提供。关节同步不等于末端沿指定直线运动，生成的整段轨迹需要经过上层碰撞检查。</p>
-      </div>
-      <div class="application-actions"><a class="button secondary" href="#playground">体验从当前状态生成新轨迹</a><a href="https://github.com/Wangmili/OSPVA/issues">交流你的机器人应用需求</a></div>
-  <div class="application-secondary"><article><h3>机器人抓取与装配</h3><p>关节独立限幅、同步到达，支持从当前状态切换到新的抓取或装配目标。</p></article><article><h3>视觉引导与遥操作</h3><p>把持续更新的目标转为下一段受约束运动，服务目标修正与人机协作。</p></article><article><h3>多轴伺服与自动化</h3><p>生成定位、节拍调整与给定目标下的停车轨迹，接入现有 C++ 控制工程。</p></article></div>
-  <p class="application-footnote">以上为系统集成方向与示意方案，不代表已在特定光刻机或 VLA 平台部署。精密设备的实际定位精度取决于驱动、传感、标定与机械系统；几何路径与整段碰撞检查由上层提供。</p>
+  <div class="section-top">
+    <div>
+      <h2 id="applications-title">从晶圆定位到机器人操作</h2>
+      <p>在任务目标与设备控制之间，OSPVA 负责把指令变成连续运动。</p>
+    </div>
+  </div>
+  <ul class="application-grid" role="list">
+    <li class="application-card">
+      <h3>光刻与精密定位</h3>
+      <p>为光刻机运动台、晶圆检测平台和精密装配生成点到点轨迹，让各轴平滑移动、同步到位。</p>
+    </li>
+    <li class="application-card">
+      <h3>具身智能与 VLA</h3>
+      <p>把视觉、语言与动作（VLA）模型给出的目标转换为关节指令，再用 OSPVA 从当前运动状态生成平滑轨迹。</p>
+    </li>
+    <li class="application-card">
+      <h3>机械臂抓取与装配</h3>
+      <p>按各关节的独立限值规划轨迹，同步完成抓取、搬运和装配，让连续动作平稳衔接。</p>
+    </li>
+    <li class="application-card">
+      <h3>在线目标更新</h3>
+      <p>接收视觉定位或遥操作给出的新目标，从当前运动状态直接接续，适用于传送带抓取与运动中的目标修正。</p>
+    </li>
+    <li class="application-card">
+      <h3>动态避障协同</h3>
+      <p>上层规划器给出候选绕行目标，OSPVA 快速生成接续轨迹，再由上层完成整段碰撞检查。</p>
+    </li>
+    <li class="application-card">
+      <h3>设备节拍与平滑停车</h3>
+      <p>按工序节拍设置多轴同步时间下限。给定停车目标后，可生成终点速度、加速度均为零的平滑轨迹。</p>
+    </li>
+  </ul>
+  <div class="application-flow">
+    <h3>机器人如何接续新目标</h3>
+    <ol class="application-steps">
+      <li><b>感知与决策</b><span>识别工件、环境或任务变化</span></li>
+      <li><b>上层路径规划</b><span>确定候选路径和关节目标</span></li>
+      <li class="application-ospva"><b>OSPVA 生成轨迹</b><span>接续当前状态，同步各轴</span></li>
+      <li><b>检查与执行</b><span>上层检查碰撞，控制器采样</span></li>
+    </ol>
+    <div class="application-actions">
+      <a class="button secondary" href="#playground">在线生成轨迹</a>
+      <a href="https://github.com/Wangmili/OSPVA/issues">交流应用需求</a>
+    </div>
+  </div>
 </section>
     <section id="performance" aria-labelledby="performance-title">
-      <div class="section-top"><div><p class="eyebrow">原生 C++ 性能实测</p><h2 id="performance-title">更少的规划时间，更多的控制余量。</h2><p>相同输入、同机原生 C++、单线程，对比完整轨迹规划耗时。2026-12-05 最新 OSPVA PRO 实测，覆盖 1–6 轴、18 组工况。</p></div><span class="pill">Ruckig Community 0.19.6</span></div>
-      <div class="performance-evidence"><div><strong>1.67–4.38<span>×</span></strong><p>18 组测试的平均速度倍数</p></div><div><strong>0.114<span>μs</span></strong><p>单轴静止起停平均耗时</p></div><div><strong>100<span>%</span></strong><p>双方共同输入规划成功率</p></div></div><div class="chart-panel">
+      <div class="section-top"><div><h2 id="performance-title">更短的规划时间，更多的控制余量</h2><p>从单轴目标更新到六轴同步，OSPVA PRO 在 18 组对比中的平均、P50 和 P99 耗时均低于 Ruckig Community。</p></div><span class="pill">Ruckig Community 0.19.6</span></div>
+      <div class="performance-evidence"><div><strong>1.67–4.38<span>×</span></strong><p>相对 Ruckig Community 的平均求解速度</p></div><div><strong>0.114<span>μs</span></strong><p>单轴静止起停平均耗时</p></div><div><strong>8.2–72.8<span>%</span></strong><p>相对 Ruckig Community 的 P99 耗时降幅</p></div></div><div class="chart-panel">
         <div class="group-switch" role="group" aria-label="选择对比工况"><button type="button" data-group="single" aria-pressed="true">单轴规划</button><button type="button" data-group="random" aria-pressed="false">多轴随机端点</button><button type="button" data-group="heterogeneous" aria-pressed="false">多轴变动约束</button><button type="button" data-group="rest" aria-pressed="false">多轴静止起停</button></div>
         <div class="chart-top"><div class="legend"><span><i class="swatch" aria-hidden="true"></i>OSPVA PRO</span><span><i class="swatch r" aria-hidden="true"></i>Ruckig Community</span></div><div class="switch" role="group" aria-label="耗时统计指标"><button type="button" data-metric="mean" aria-pressed="true">平均耗时</button><button type="button" data-metric="p50" aria-pressed="false">P50 中位数</button><button type="button" data-metric="p99" aria-pressed="false">P99 耗时</button></div></div>
-        <p class="group-desc" id="group-description">单轴完整规划：随机运动端点、每条输入变动约束、静止起停。原生 C++ 实测，不含浏览器通信与绘图耗时。</p>
-        <div class="chart-hint"><span>完整规划耗时 / μs · 条形越短越快</span><span id="metric-label">P50 · 速度倍数</span></div>
+        <p class="group-desc" id="group-description">单轴完整规划，覆盖随机端点、变动约束和静止起停。</p>
+        <div class="chart-hint"><span>完整规划耗时 / μs · 条形越短越快</span><span id="metric-label">平均耗时 · 速度倍数</span></div>
         <div class="chart" id="chart" role="list" aria-label="单轴完整规划耗时对比"></div>
-        <div class="chart-footer" id="chart-summary" aria-live="polite">正在展示 2026-12-05 OSPVA PRO 实测数据。</div>
-<noscript><p><a href="benchmark-report.html">查看完整测试报告与静态表格</a></p></noscript>
+        <div class="chart-footer" id="chart-summary" aria-live="polite">切换工况或指标，查看完整规划耗时。</div>
+<noscript><p><a href="benchmark-report.html">查看性能报告与完整数据</a></p></noscript>
       </div>
-      <p class="benchmark-caption">PRO 原生 C++ · 单线程 · 108,000 组互异输入 · 每库 972,000 次计时调用 · <a href="benchmark-report.html">完整测试报告与条件</a> · <a href="assets/benchmarks/pro-20261205.json">本轮全部公开数据 JSON</a></p>
+      <p class="benchmark-caption">原生 C++ 单线程对比，双方使用相同输入。 <a href="benchmark-report.html">性能报告与对比条件</a> <a href="assets/benchmarks/pro-20261205.json">下载性能数据</a></p>
     </section>
     <section id="playground" aria-labelledby="demo-title">
       <div class="section-top"><div><p class="eyebrow">浏览器内实时体验</p><h2 id="demo-title">设定一个目标，看看轨迹如何生成。</h2><p>设置起终位置、速度、加速度和三阶运动约束，亲自体验 OSPVA 的实际规划结果。</p></div><span class="pill">基础版 / 单轴</span></div>
@@ -54,7 +77,7 @@
         <div class="demo-layout">
           <form id="demo-form" class="demo-form"><fieldset><legend>起始状态</legend><div class="demo-fields"><label for="demo-p0">位置 p₀<input id="demo-p0" name="p0" type="number" step="any" min="-1000000" max="1000000" value="0" required></label><label for="demo-v0">速度 v₀<input id="demo-v0" name="v0" type="number" step="any" min="-1000000" max="1000000" value="0" required></label><label for="demo-a0">加速度 a₀<input id="demo-a0" name="a0" type="number" step="any" min="-1000000" max="1000000" value="0" required></label></div></fieldset><fieldset><legend>终止状态</legend><div class="demo-fields"><label for="demo-pf">位置 p₁<input id="demo-pf" name="pf" type="number" step="any" min="-1000000" max="1000000" value="10" required></label><label for="demo-vf">速度 v₁<input id="demo-vf" name="vf" type="number" step="any" min="-1000000" max="1000000" value="0" required></label><label for="demo-af">加速度 a₁<input id="demo-af" name="af" type="number" step="any" min="-1000000" max="1000000" value="0" required></label></div></fieldset><fieldset><legend>运动约束</legend><div class="demo-fields"><label for="demo-vmax">最大速度<input id="demo-vmax" name="vmax" type="number" step="any" min="0.000001" max="1000000" value="3" required></label><label for="demo-amax">最大加速度<input id="demo-amax" name="amax" type="number" step="any" min="0.000001" max="1000000" value="2" required></label><label for="demo-jmax">最大 Jerk<input id="demo-jmax" name="jmax" type="number" step="any" min="0.000001" max="1000000" value="4" required></label></div></fieldset><div class="demo-submit-block"><button id="demo-submit" class="button" type="submit" disabled>加载规划引擎…</button><p class="demo-hint">此处为 OSPVA 基础版单轴引擎，各约束为正负对称限幅。所有运动量使用一致的示例单位，时间单位为秒。</p><p id="demo-status" class="demo-status" role="status" aria-live="polite">正在准备在线规划引擎…</p></div></form>
           <div id="demo-result" class="demo-output" hidden>
-            <div class="demo-result-top"><div><h3>轨迹总时长</h3><strong id="demo-duration"></strong></div><a id="demo-csv" download="ospva-single-axis.csv">下载本次轨迹 CSV</a></div>
+            <div class="demo-result-top"><div><h3>轨迹总时长</h3><strong id="demo-duration"></strong></div><a id="demo-csv" download="ospva-single-axis.csv">下载轨迹 CSV</a></div>
             <p id="demo-summary" class="demo-summary"></p>
             <div class="trajectory-controls"><label for="demo-time">查看时刻</label><input id="demo-time" type="range" min="0" max="800" value="0" step="1"><output id="demo-time-label" for="demo-time"></output></div>
             <div class="demo-state"><span>位置 p<output id="demo-value-p"></output></span><span>速度 v<output id="demo-value-v"></output></span><span>加速度 a<output id="demo-value-a"></output></span></div>
@@ -62,7 +85,7 @@
             <p class="demo-hint">蓝灰色虚线为速度 / 加速度上下限。终点状态最大绝对误差：<span id="demo-endpoint"></span>（示例单位）。</p>
           </div>
         </div>
-        <p class="demo-footnote">由 OSPVA C++ 求解器在浏览器本地计算，输入数据不会上传。图中时间是轨迹运动时长；网页体验不用于复现页面中的原生 C++ 性能测试。<a href="assets/demo/RUNTIME-NOTICES.txt">运行时第三方许可</a>。</p>
+        <p class="demo-footnote">OSPVA 在浏览器本地计算，图中横轴是设备的运动时间。<a href="assets/demo/RUNTIME-NOTICES.txt">运行时第三方许可</a>。</p>
         <details class="method"><summary>体验范围与输入说明</summary><p>此区域仅规划单轴，支持非零起终速度与加速度。各输入的绝对值不超过 10⁶，最大速度、加速度及 Jerk 的取值范围为 10⁻⁶ 至 10⁶。满足端点限幅并不一定代表输入整体可行；未通过校验的输入不会展示为成功轨迹。浏览器需要支持 WebAssembly 和后台 Worker。</p></details>
         <noscript><p class="demo-status error">在线体验需要启用 JavaScript。</p></noscript>
       </div>
@@ -72,23 +95,22 @@
       <div class="chart-panel trajectory-panel">
         <div class="legend"><span><i class="swatch" style="background:#215cdb"></i>轴 1</span><span><i class="swatch" style="background:#087f86"></i>轴 2</span><span><i class="swatch" style="background:#c55535"></i>轴 3</span></div>
         <div class="trajectory-controls"><label for="trajectory-time">查看时刻</label><input id="trajectory-time" type="range" min="0" max="1000" value="500" step="1"><output id="trajectory-time-label" for="trajectory-time"></output></div>
-        <div class="trajectory-grid"><div class="trajectory-charts" id="trajectory-charts"></div><aside class="trajectory-readout"><div><h3>当前运动状态</h3><table><thead><tr><th>轴</th><th>位置</th><th>速度</th><th>加速度</th></tr></thead><tbody id="trajectory-values"></tbody></table></div><div><h3>真实采样 · 公开可核验</h3><p>同一次三轴同步规划，等间隔采样 1,001 个时刻，包含起点与共同终点。拖动滑块查看各轴状态。</p><p>曲线为示例单位，时间单位为秒。位置曲线可能先反向运动，这是非零初始速度下的实际规划结果。</p></div></aside></div>
-        <details class="method"><summary>查看本次轨迹的输入状态与约束</summary><div class="trajectory-inputs"><table><caption>状态顺序：位置 / 速度 / 加速度；约束顺序：最大速度 / 最大加速度 / 最大 Jerk。</caption><thead><tr><th>轴</th><th>起点状态</th><th>目标状态</th><th>约束</th></tr></thead><tbody><tr><td>1</td><td>0 / −2.2 / 2.5</td><td>−2 / −0.5 / 0</td><td>5 / 3 / 3</td></tr><tr><td>2</td><td>0 / 1 / 0</td><td>5 / 0 / 1</td><td>3 / 3 / 4</td></tr><tr><td>3</td><td>0.5 / −0.5 / −0.5</td><td>−3.5 / −2 / 0.5</td><td>5 / 1 / 2</td></tr></tbody></table></div></details>
+        <div class="trajectory-grid"><div class="trajectory-charts" id="trajectory-charts"></div><aside class="trajectory-readout"><div><h3>当前运动状态</h3><table><thead><tr><th>轴</th><th>位置</th><th>速度</th><th>加速度</th></tr></thead><tbody id="trajectory-values"></tbody></table></div><div><h3>三轴轨迹采样</h3><p>同一次三轴同步规划，等间隔采样 1,001 个时刻，包含起点与共同终点。拖动滑块查看各轴状态。</p><p>曲线为示例单位，时间单位为秒。位置曲线可能先反向运动，这是非零初始速度下的实际规划结果。</p></div></aside></div>
+        <details class="method"><summary>查看轨迹的输入状态与约束</summary><div class="trajectory-inputs"><table><caption>状态顺序：位置 / 速度 / 加速度；约束顺序：最大速度 / 最大加速度 / 最大 Jerk。</caption><thead><tr><th>轴</th><th>起点状态</th><th>目标状态</th><th>约束</th></tr></thead><tbody><tr><td>1</td><td>0 / −2.2 / 2.5</td><td>−2 / −0.5 / 0</td><td>5 / 3 / 3</td></tr><tr><td>2</td><td>0 / 1 / 0</td><td>5 / 0 / 1</td><td>3 / 3 / 4</td></tr><tr><td>3</td><td>0.5 / −0.5 / −0.5</td><td>−3.5 / −2 / 0.5</td><td>5 / 1 / 2</td></tr></tbody></table></div></details>
         <div class="trajectory-downloads"><a href="assets/trajectories/three-axis.csv" download>下载原始采样 CSV ↗</a><a href="assets/trajectories/three-axis.svg" target="_blank" rel="noopener">查看完整曲线图 SVG ↗</a><a href="assets/trajectories/three-axis.json" download>输入与采样数据 JSON ↗</a></div>
         <noscript><img src="assets/trajectories/three-axis.png" alt="实际生成的三轴位置、速度与加速度同步轨迹" style="width:100%;margin-top:20px"></noscript>
       </div>
-      <p class="trajectory-caption">曲线展示轨迹输出，不表示求解耗时。采样积分所得终点位置、速度与加速度的最大绝对误差：1.55e-15（示例单位）。</p>
+      <p class="trajectory-caption">该示例的终点位置、速度与加速度最大绝对误差为 1.55 × 10⁻¹⁵（示例单位）。</p>
     </section>
     <section id="engineering" aria-labelledby="engineering-title">
       <div class="engineering">
-        <div><p class="eyebrow">集成与验证</p><h2 id="engineering-title">集成到你的运动控制系统。</h2><p class="summary">将更低的规划耗时转化为控制器的计算余量。规划在本地完成，可接入现有 C++ 运动控制工程。</p><div class="checks" aria-label="现有回归验证结果"><div class="check"><strong>108,000 组</strong><span>PRO 与 Ruckig 共同输入均成功</span></div><div class="check"><strong>378,000 条</strong><span>PRO 单轴轨迹独立积分验证通过</span></div></div></div>
+        <div><h2 id="engineering-title">集成到你的运动控制系统。</h2><p class="summary">将更低的规划耗时转化为控制器的计算余量。规划在本地完成，可接入现有 C++ 运动控制工程。</p></div>
         <div class="integration-list"><article class="integration-item"><h3>原生 C++ 接口</h3><p>输入每轴状态与限幅，获取轨迹与完成时间；由控制器按自己的周期采样执行。</p></article><article class="integration-item"><h3>可复用工作区</h3><p>复用规划缓冲区，减少控制循环中的重复分配，服务高频重复规划。</p></article><article class="integration-item"><h3>灵活集成 · 单线程与多线程</h3><p>可作为独立 C++ 库接入现有控制系统。默认采用单线程，亦提供可选 OpenMP 多线程入口。</p></article></div>
       </div>
-      <details class="method"><summary>测试条件与完整对比范围</summary><p><strong>测试日期与版本：</strong>2026-12-05，OSPVA PRO 对比 Ruckig Community 0.19.6（未测试 Ruckig Pro）。AMD Ryzen 7 8745H，固定 CPU 0，单线程，GCC 13.4，Release -O3 -DNDEBUG，无 fast-math 或 LTO。</p><p><strong>统计方法：</strong>每场景 / 轴数有 3 个种子、共 6,000 条互异输入；9 轮、每输入计时 3 次，轮换两库执行顺序。平均、P50、P99 均取九轮对应统计量的中位数，并非混合全部样本后的百分位。每库合计 972,000 次计时调用。输入准备、独立积分与正确性检查不计时。</p><p><strong>接口与范围：</strong>PRO 单轴 plan_asymmetric，多轴 synchronize_asymmetric，返回对象的分配释放计入耗时；Ruckig 固定轴数 calculate，复用规划与轨迹对象。速度与加速度允许非对称，jerk 正负等幅，初始状态在可控域内；不含超限恢复、中间路径点或几何路径保持。浏览器体验与三轴示例仍为基础版，不用于复现 PRO 原生性能。</p><p><strong>结果核对：</strong>双方 108,000 组共同输入均成功，规划时长最大差 1.73×10⁻¹² s。PRO 的 378,000 条单轴轨迹均通过独立积分检查：位置 10⁻⁹、速度 10⁻⁸、加速度 10⁻¹⁰、约束超差 10⁻¹²。18 组平均、P50、P99 均更低，个别观测最大耗时仍高于参考库；本页结果不代表所有输入或硬实时最坏耗时保证。<a href="benchmark-report.html">查看完整报告</a>。</p></details>
     </section>
-<section id="integration" class="closing" aria-labelledby="integration-title"><div><p class="section-label">开始集成</p><h2 id="integration-title">为你的下一段运动，<br>生成合适的轨迹。</h2><p>先用真实输入体验，再讨论设备约束、接口与部署。</p></div><div class="actions"><a class="button" href="#playground">体验单轴规划</a><a class="button secondary" href="https://github.com/Wangmili/OSPVA/issues">联系作者</a></div></section></main><footer class="wrap"><div><a class="footer-brand" href="#">OSPVA</a><p>Real-time trajectories. Synchronized motion.</p></div><div class="footer-links"><a href="https://github.com/Wangmili/OSPVA">GitHub</a><a href="benchmark-report.html">测试报告</a><a href="LICENSE-EVALUATION.txt">评估许可</a><a href="https://github.com/Wangmili/OSPVA/issues">联系作者</a></div></footer>  <script>
+<section id="integration" class="closing" aria-labelledby="integration-title"><div><p class="section-label">开始集成</p><h2 id="integration-title">为你的下一段运动，<br>生成合适的轨迹。</h2><p>先用真实输入体验，再讨论设备约束、接口与部署。</p></div><div class="actions"><a class="button" href="#playground">体验单轴规划</a><a class="button secondary" href="https://github.com/Wangmili/OSPVA/issues">联系作者</a></div></section></main><footer class="wrap"><div><a class="footer-brand" href="#">OSPVA</a><p>Real-time trajectories. Synchronized motion.</p></div><div class="footer-links"><a href="https://github.com/Wangmili/OSPVA">GitHub</a><a href="benchmark-report.html">性能报告</a><a href="LICENSE-EVALUATION.txt">评估许可</a><a href="https://github.com/Wangmili/OSPVA/issues">联系作者</a></div></footer>  <script>
     'use strict';
-    const measurements = {"single":{"name":"单轴完整规划","description":"OSPVA PRO 原生 C++ 单轴实测：静止起停、随机端点固定约束、随机端点变动约束。速度与加速度采用非对称限幅。","rows":[{"axes":1,"ospva":{"mean":0.3274369999999921,"p50":0.39,"p99":0.662},"ruckig":{"mean":0.5469104999999777,"p50":0.531,"p99":0.721},"label":"随机端点"},{"axes":1,"ospva":{"mean":0.3193713333333278,"p50":0.37,"p99":0.621},"ruckig":{"mean":0.5452666666666466,"p50":0.531,"p99":0.701},"label":"变动约束"},{"axes":1,"ospva":{"mean":0.11373816666666493,"p50":0.11,"p99":0.19},"ruckig":{"mean":0.2304761666666475,"p50":0.27,"p99":0.361},"label":"静止起停"}]},"rest":{"name":"静止起停 · 变动约束","description":"静止起停 · 变动约束；2–6 轴时间同步，速度与加速度允许正负不等幅，jerk 正负等幅。","rows":[{"axes":2,"ospva":{"mean":0.2750078333333063,"p50":0.27,"p99":0.391},"ruckig":{"mean":0.7048220000000326,"p50":0.681,"p99":1.223}},{"axes":3,"ospva":{"mean":0.3881545000000238,"p50":0.381,"p99":0.531},"ruckig":{"mean":1.152750499999989,"p50":1.112,"p99":1.953}},{"axes":4,"ospva":{"mean":0.4993006666666662,"p50":0.491,"p99":0.962},"ruckig":{"mean":1.5572628333333303,"p50":1.503,"p99":2.455}},{"axes":5,"ospva":{"mean":0.6089868333333268,"p50":0.601,"p99":0.872},"ruckig":{"mean":1.9733033333333514,"p50":1.933,"p99":2.986}},{"axes":6,"ospva":{"mean":0.7138548333333565,"p50":0.702,"p99":0.972},"ruckig":{"mean":2.3947816666666735,"p50":2.354,"p99":3.547}}]},"random":{"name":"随机端点 · 固定约束","description":"随机端点 · 固定约束；2–6 轴时间同步，速度与加速度允许正负不等幅，jerk 正负等幅。","rows":[{"axes":2,"ospva":{"mean":0.6094935000000055,"p50":0.531,"p99":1.814},"ruckig":{"mean":1.5450263333333283,"p50":1.473,"p99":2.565}},{"axes":3,"ospva":{"mean":0.7629526666666778,"p50":0.671,"p99":2.004},"ruckig":{"mean":2.5133153333333262,"p50":2.445,"p99":3.937}},{"axes":4,"ospva":{"mean":0.9075499999999883,"p50":0.821,"p99":2.254},"ruckig":{"mean":3.40046183333333,"p50":3.346,"p99":5.109}},{"axes":5,"ospva":{"mean":1.0690618333333466,"p50":0.952,"p99":2.695},"ruckig":{"mean":4.340318666666654,"p50":4.278,"p99":6.352}},{"axes":6,"ospva":{"mean":1.199766833333331,"p50":1.092,"p99":2.956},"ruckig":{"mean":5.260682333333347,"p50":5.19,"p99":7.524}}]},"heterogeneous":{"name":"随机端点 · 变动约束","description":"随机端点 · 变动约束；2–6 轴时间同步，速度与加速度允许正负不等幅，jerk 正负等幅。","rows":[{"axes":2,"ospva":{"mean":0.6241643333333392,"p50":0.561,"p99":1.793},"ruckig":{"mean":1.548116500000007,"p50":1.492,"p99":2.555}},{"axes":3,"ospva":{"mean":0.8081406666666767,"p50":0.721,"p99":2.134},"ruckig":{"mean":2.5240719999999977,"p50":2.465,"p99":4.037}},{"axes":4,"ospva":{"mean":0.9884394999999973,"p50":0.892,"p99":2.435},"ruckig":{"mean":3.4616473333333326,"p50":3.406,"p99":5.17}},{"axes":5,"ospva":{"mean":1.170040166666673,"p50":1.072,"p99":2.975},"ruckig":{"mean":4.3743069999999955,"p50":4.328,"p99":6.241}},{"axes":6,"ospva":{"mean":1.3274779999999968,"p50":1.212,"p99":3.226},"ruckig":{"mean":5.324733166666659,"p50":5.27,"p99":7.494}}]}};
+    const measurements = {"single":{"name":"单轴完整规划","description":"单轴完整规划，覆盖随机端点、变动约束和静止起停。速度与加速度采用非对称限幅。","rows":[{"axes":1,"ospva":{"mean":0.3274369999999921,"p50":0.39,"p99":0.662},"ruckig":{"mean":0.5469104999999777,"p50":0.531,"p99":0.721},"label":"随机端点"},{"axes":1,"ospva":{"mean":0.3193713333333278,"p50":0.37,"p99":0.621},"ruckig":{"mean":0.5452666666666466,"p50":0.531,"p99":0.701},"label":"变动约束"},{"axes":1,"ospva":{"mean":0.11373816666666493,"p50":0.11,"p99":0.19},"ruckig":{"mean":0.2304761666666475,"p50":0.27,"p99":0.361},"label":"静止起停"}]},"rest":{"name":"静止起停 · 变动约束","description":"静止起停 · 变动约束；2–6 轴时间同步，速度与加速度允许正负不等幅，jerk 正负等幅。","rows":[{"axes":2,"ospva":{"mean":0.2750078333333063,"p50":0.27,"p99":0.391},"ruckig":{"mean":0.7048220000000326,"p50":0.681,"p99":1.223}},{"axes":3,"ospva":{"mean":0.3881545000000238,"p50":0.381,"p99":0.531},"ruckig":{"mean":1.152750499999989,"p50":1.112,"p99":1.953}},{"axes":4,"ospva":{"mean":0.4993006666666662,"p50":0.491,"p99":0.962},"ruckig":{"mean":1.5572628333333303,"p50":1.503,"p99":2.455}},{"axes":5,"ospva":{"mean":0.6089868333333268,"p50":0.601,"p99":0.872},"ruckig":{"mean":1.9733033333333514,"p50":1.933,"p99":2.986}},{"axes":6,"ospva":{"mean":0.7138548333333565,"p50":0.702,"p99":0.972},"ruckig":{"mean":2.3947816666666735,"p50":2.354,"p99":3.547}}]},"random":{"name":"随机端点 · 固定约束","description":"随机端点 · 固定约束；2–6 轴时间同步，速度与加速度允许正负不等幅，jerk 正负等幅。","rows":[{"axes":2,"ospva":{"mean":0.6094935000000055,"p50":0.531,"p99":1.814},"ruckig":{"mean":1.5450263333333283,"p50":1.473,"p99":2.565}},{"axes":3,"ospva":{"mean":0.7629526666666778,"p50":0.671,"p99":2.004},"ruckig":{"mean":2.5133153333333262,"p50":2.445,"p99":3.937}},{"axes":4,"ospva":{"mean":0.9075499999999883,"p50":0.821,"p99":2.254},"ruckig":{"mean":3.40046183333333,"p50":3.346,"p99":5.109}},{"axes":5,"ospva":{"mean":1.0690618333333466,"p50":0.952,"p99":2.695},"ruckig":{"mean":4.340318666666654,"p50":4.278,"p99":6.352}},{"axes":6,"ospva":{"mean":1.199766833333331,"p50":1.092,"p99":2.956},"ruckig":{"mean":5.260682333333347,"p50":5.19,"p99":7.524}}]},"heterogeneous":{"name":"随机端点 · 变动约束","description":"随机端点 · 变动约束；2–6 轴时间同步，速度与加速度允许正负不等幅，jerk 正负等幅。","rows":[{"axes":2,"ospva":{"mean":0.6241643333333392,"p50":0.561,"p99":1.793},"ruckig":{"mean":1.548116500000007,"p50":1.492,"p99":2.555}},{"axes":3,"ospva":{"mean":0.8081406666666767,"p50":0.721,"p99":2.134},"ruckig":{"mean":2.5240719999999977,"p50":2.465,"p99":4.037}},{"axes":4,"ospva":{"mean":0.9884394999999973,"p50":0.892,"p99":2.435},"ruckig":{"mean":3.4616473333333326,"p50":3.406,"p99":5.17}},{"axes":5,"ospva":{"mean":1.170040166666673,"p50":1.072,"p99":2.975},"ruckig":{"mean":4.3743069999999955,"p50":4.328,"p99":6.241}},{"axes":6,"ospva":{"mean":1.3274779999999968,"p50":1.212,"p99":3.226},"ruckig":{"mean":5.324733166666659,"p50":5.27,"p99":7.494}}]}};
     let currentGroup='single',currentMetric='mean';
     function render() {
       const group=measurements[currentGroup], metric=currentMetric;
