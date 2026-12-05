@@ -8,7 +8,7 @@
 </section>
 <section id="capabilities" aria-labelledby="capabilities-title">
   <div class="section-top"><div><p class="section-label">输入与输出</p><h2 id="capabilities-title">输入运动目标，输出可执行轨迹。</h2><p>不必逐点设计“怎么加速、何时减速”。给定起终状态与每轴限幅，OSPVA 计算运动过程，并让多个轴在同一时刻完成。</p></div></div>
-  <figure class="interface-figure"><picture><source media="(max-width: 680px)" srcset="assets/design/motion-interface-mobile.svg?v=20261205-arrows"><img src="assets/design/motion-interface.svg?v=20261205-arrows" width="1160" height="515" alt="输入当前与目标的位置、速度、加速度，以及每轴速度、加速度、jerk限制；OSPVA输出位置速度加速度轨迹和共同完成时间，交给控制器采样执行" loading="lazy"></picture><figcaption>Jerk（加加速度）表示加速度变化的快慢；限制它，可以让加速度连续变化。图中曲线为功能示意。</figcaption></figure>
+  <figure class="interface-figure"><picture><source media="(max-width: 800px)" srcset="assets/design/motion-interface-mobile.svg?v=20261205-axis-aligned"><img src="assets/design/motion-interface.svg?v=20261205-axis-aligned" width="1160" height="515" alt="输入当前与目标的位置、速度、加速度，以及每轴速度、加速度、jerk限制；OSPVA输出位置速度加速度轨迹和共同完成时间，交给控制器采样执行" loading="lazy"></picture><figcaption>Jerk（加加速度）表示加速度变化的快慢；限制它，可以让加速度连续变化。图中曲线为功能示意。</figcaption></figure>
   <div class="capability-notes"><article><h3>运动中接续</h3><p>起终速度、加速度可以非零。接收到新目标时，用当前运动状态生成下一段轨迹。</p></article><article><h3>多轴时间同步</h3><p>每轴使用独立目标与约束，寻找共同可行的完成时间。也可设置完成时间下限。</p></article><article><h3>按设备能力限幅</h3><p>同时限制速度、加速度和 Jerk。PRO 支持正、负方向分别设置限值。</p></article></div>
 </section>
 <section id="applications" aria-labelledby="applications-title">
