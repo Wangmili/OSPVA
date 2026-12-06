@@ -32,7 +32,9 @@
 
 - [3 轴非零接续时间同步](assets/trajectories/three-axis.csv) · [JSON](assets/trajectories/three-axis.json) · [SVG](assets/trajectories/three-axis.svg)
 - [2 轴相位直线联动 vs 时间同步对照 JSON](assets/trajectories/two-axis-phase-vs-time.json)
-- [2 轴 8 路径点 C² 优化对比 JSON](assets/trajectories/two-axis-8waypoints.json)
+- [2 轴 8 路径点连续过弯对比 JSON](assets/trajectories/two-axis-8waypoints.json)
+- [50 窗口实时变限幅平滑跟随 JSON](assets/trajectories/sliding-window-50.json)
+- [正余弦组合信号实时跟踪 JSON](assets/trajectories/signal-tracking-sincos.json)
 
 > 环境感知、几何路径、整段碰撞检测与力控由上层系统完成；本库负责根据给定目标与动力学约束生成平滑且连续受限的关节轨迹。
 
