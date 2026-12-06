@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="OSPVA PRO 原生 C++ 实时运动轨迹生成库。支持全非对称物理约束、初始超限安全恢复、多轴时间与相位同步、离散控制周期对齐及多路径点 C² 连续时间最优规划。">
+  <meta name="description" content="OSPVA PRO 原生 C++ 实时运动轨迹生成库。支持正负非对称限幅、初始超限安全恢复、多轴时间与相位同步、控制周期对齐以及多路径点不停顿过弯。">
   <meta name="theme-color" content="#f6f8fc">
   <meta name="color-scheme" content="light">
-  <title>OSPVA PRO · 实时轨迹生成、相位同步与多路径点优化</title>
+  <title>OSPVA PRO · 实时轨迹生成、相位同步与多路径点过弯</title>
   <link rel="icon" href="assets/design/ospva-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/design/site.css?v=20261206-pro">
   <link rel="preload" as="font" href="assets/design/Manrope-Variable.ttf" type="font/ttf" crossorigin>
@@ -34,17 +34,17 @@
     <div class="hero-copy">
       <p class="product-category">OSPVA PRO · Real-time C++ Trajectory Engine</p>
       <h1 id="hero-title">从目标指令，<br>到平滑运动。</h1>
-      <p class="hero-description">OSPVA PRO 是面向机器人与精密装备的 <strong>C++ 实时运动轨迹生成库</strong>。支持正负非对称三阶物理极限与初始超限安全恢复，覆盖单轴快速规划、多轴时间同步、共线相位同步与多路径点 C² 连续优化。</p>
-      <p class="hero-description secondary-copy">浏览器在线体验运行 <strong>OSPVA 基础版单轴 WebAssembly</strong>（对称约束）；PRO 的非对称超限恢复、2–6 轴相位同步与 8 路径点 C² 优化通过下方实测报告与静态采样实例展示。</p>
+      <p class="hero-description">OSPVA PRO 是面向机器人与精密装备的 <strong>C++ 实时运动轨迹生成库</strong>。支持正负分别限幅与初始超限安全恢复，覆盖单轴快速规划、多轴时间同步、共线相位直线协同以及多路径点连续过弯。</p>
+      <p class="hero-description secondary-copy">浏览器在线体验运行 <strong>OSPVA 基础版单轴 WebAssembly</strong>（对称约束）；PRO 的非对称超限恢复、2–6 轴相位同步与 8 路径点连续过弯通过下方实测报告与静态轨迹实例展示。</p>
       <div class="actions">
         <a class="button" href="#playground">在线生成单轴轨迹</a>
         <a class="text-link" href="#trajectories">查看多轴与路点实例 <span aria-hidden="true">↗</span></a>
       </div>
       <div class="hero-specs">
-        <span>全非对称与超限恢复</span>
+        <span>正负分别限幅</span>
+        <span>超限安全恢复</span>
         <span>时间与相位同步</span>
-        <span>多路径点 C² 优化</span>
-        <span>离散周期对齐</span>
+        <span>多路径点不停顿过弯</span>
       </div>
     </div>
     <figure class="hero-figure">
@@ -58,7 +58,7 @@
       <div>
         <p class="section-label">核心能力演进</p>
         <h2 id="capabilities-title">输入目标与极限，输出可执行的连续轨迹。</h2>
-        <p>从单段点到点接续，到多轴共线直线联动、控制周期对齐与多路径点不停顿过弯，OSPVA PRO 提供覆盖完整控制链路的一体化原生 C++ 接口。</p>
+        <p>从单段点到点接续，到多轴直线协同、控制周期对齐与多路径点不停顿过弯，OSPVA PRO 为工业控制与机器人提供开箱即用的原生 C++ 库。</p>
       </div>
       <span class="pill">v0.2.4 · 2026-12-06</span>
     </div>
@@ -67,32 +67,32 @@
         <source media="(max-width: 800px)" srcset="assets/design/motion-interface-mobile.svg?v=20261205-axis-aligned">
         <img src="assets/design/motion-interface.svg?v=20261205-axis-aligned" width="1160" height="515" alt="输入当前与目标的位置、速度、加速度，以及每轴正负速度、加速度、jerk限制；OSPVA PRO输出连续轨迹与同步完成时间" loading="lazy">
       </picture>
-      <figcaption>支持正负不对称的速度、加速度与 Jerk 限幅；环境感知、几何路径与碰撞检测由上层系统完成。</figcaption>
+      <figcaption>支持正、负方向分别设定速度、加速度和加加速度上限；环境感知、几何路径规划与碰撞检查由上层系统完成。</figcaption>
     </figure>
     <div class="capability-notes">
       <article>
         <h3>运动中接续与超限恢复</h3>
-        <p>起终速度、加速度可任意非零。当初始速度或加速度超出物理极限或可控域时，自动前置 <code>ForwardBrake</code> 安全制动交接后再平滑接续。</p>
+        <p>支持运动途中随时更新目标；即使当前速度或加速度已经超出设备限幅，也会自动先安全减速回稳，再平滑接续到新目标。</p>
       </article>
       <article>
         <h3>时间同步与相位同步</h3>
-        <p>默认时间同步让各轴同一时刻到达；当各轴起终共线且满足缩放限幅交集时，自动启用<strong>相位同步</strong>沿关节直线协同运动，不满足时微秒级无感降级。</p>
+        <p>默认时间同步让各轴同时到达终点；当各轴运动方向一致且设备限幅允许时，自动启用<strong>相位同步</strong>走直线协同运动，不满足时无缝切回时间同步。</p>
       </article>
       <article>
-        <h3>多路径点 C² 连续优化</h3>
-        <p>内置多路径点轨迹规划器，以动力学时间缩放样条热启动配合局部稀疏迭代微调，以非零连续速度/加速度高速穿过中间路点。</p>
+        <h3>多路径点连续过弯</h3>
+        <p>无需在每个中间路点停顿，各轴以连续平滑的速度与加速度高速穿过拐点，显著缩短多点串联运动的总耗时。</p>
       </article>
       <article>
         <h3>完整正负非对称约束</h3>
-        <p>支持分别配置 <code>[v_min, v_max]</code>、<code>[a_min, a_max]</code> 与 <code>[j_min, j_max]</code>，适配气动/重载重力方向/非对称执行器物理边界。</p>
+        <p>支持正、负方向分别设定不同的速度、加速度与平滑度上限，轻松适配重力负载或正反向驱动能力不同的设备。</p>
       </article>
       <article>
-        <h3>离散周期对齐与零堆分配</h3>
-        <p>提供 <code>1 kHz</code> 等固定步长 <code>*_discrete</code> 与定长 <code>*_at</code> 入口（自动跳过不可行时间间隙），以及零堆分配 <code>Status / FixedPlan</code> 非抛异常接口。</p>
+        <h3>控制周期对齐与免动态分配</h3>
+        <p>支持将到达时刻精准对齐到控制器固定周期（如 1 ms），或直接指定希望的完成时间；同时提供免动态内存分配的实时接口，稳定服务高频控制循环。</p>
       </article>
       <article>
-        <h3>实测验证与高精度核验</h3>
-        <p>覆盖 199,680 组有效目标与连续积分审计，全流程确保终点残差与全程 V/A/J 约束满足工程控制精度。</p>
+        <h3>十万级用例实测验证</h3>
+        <p>经过近 20 万组随机与极端工况测试，全程严格守住速度、加速度和加加速度上限，精准到达设定终点。</p>
       </article>
     </div>
   </section>
@@ -195,7 +195,7 @@
     </div>
     <div class="performance-evidence">
       <div><strong>1.67–4.38<span>×</span></strong><p>18 组基准平均求解速度领先</p></div>
-      <div><strong>102<span>/110</span></strong><p>零堆分配接口可比场景平均耗时领先</p></div>
+      <div><strong>102<span>/110</span></strong><p>高频实时接口在可比场景平均耗时领先</p></div>
       <div><strong>1.82–3.78<span>×</span></strong><p>2–6 轴相位同步及自动降级平均加速比</p></div>
     </div>
     <div class="chart-panel">
@@ -204,7 +204,7 @@
         <button type="button" data-group="random" aria-pressed="false">多轴随机端点</button>
         <button type="button" data-group="heterogeneous" aria-pressed="false">多轴变动约束</button>
         <button type="button" data-group="rest" aria-pressed="false">多轴静止起停</button>
-        <button type="button" data-group="recovery" aria-pressed="false">超限恢复 (零分配)</button>
+        <button type="button" data-group="recovery" aria-pressed="false">超限安全恢复 (2–6 轴)</button>
         <button type="button" data-group="phase" aria-pressed="false">相位同步 (2–6 轴)</button>
       </div>
       <div class="chart-top">
@@ -224,7 +224,7 @@
     <p class="benchmark-caption">原生 C++ 单线程同机配对实测（AMD Ryzen 7 8745H · GCC 13.4 `-O3 -DNDEBUG` · 未测 Ruckig Pro）。
       <a href="benchmark-report.html">完整性能报告（含零分配与相位同步）</a>
       <a href="assets/benchmarks/pro-20261205.json">18 组标准 JSON</a>
-      <a href="assets/benchmarks/pro-zeroalloc-20261205.json">110 桶零分配 JSON</a>
+      <a href="assets/benchmarks/pro-zeroalloc-20261205.json">110 组高频接口 JSON</a>
       <a href="assets/benchmarks/phase-sync-20261206.json">相位同步 JSON</a>
     </p>
   </section>
@@ -254,7 +254,7 @@
       <div>
         <p class="eyebrow">实际规划实例归档</p>
         <h2 id="trajectories-title">多轴时间同步、相位直线联动与 8 路点过弯实例。</h2>
-        <p>以下轨迹全部由原生 C++ 库直接求解采样。切换上方视图可对比 3 轴异步到同终、2 轴相位直线路径，以及 8 路径点 C² 连续提速效果。</p>
+        <p>以下轨迹全部由原生 C++ 库直接求解采样。切换上方视图可对比 3 轴异步到同终、2 轴相位直线路径，以及 8 路径点连续过弯的提速效果。</p>
       </div>
       <span class="pill" id="traj-pill">共同完成时间 3.359430 s</span>
     </div>
@@ -262,30 +262,30 @@
       <div class="traj-tabs" role="tablist" aria-label="选择实测示例">
         <button type="button" data-traj="three-axis" aria-pressed="true">3 轴非零接续时间同步</button>
         <button type="button" data-traj="phase-xy" aria-pressed="false">2 轴相位 vs 时间同步 (X-Y 直线)</button>
-        <button type="button" data-traj="waypoints-8" aria-pressed="false">2 轴 8 路径点 C² 连续优化</button>
-        <button type="button" data-traj="waypoints-overlap" aria-pressed="false">8 路点：过航点 C² vs Overlap vs 停走</button>
+        <button type="button" data-traj="waypoints-8" aria-pressed="false">2 轴 8 路径点连续过弯</button>
+        <button type="button" data-traj="waypoints-overlap" aria-pressed="false">8 路点：连续过弯 vs 拐角重叠 vs 停走</button>
       </div>
       <div id="traj-view"></div>
       <div class="trajectory-downloads">
         <a href="assets/trajectories/three-axis.csv" download>3 轴采样 CSV ↗</a>
         <a href="assets/trajectories/two-axis-phase-vs-time.json" download>2 轴相位对照 JSON ↗</a>
         <a href="assets/trajectories/two-axis-8waypoints.json" download>8 路点优化 JSON ↗</a>
-        <a href="assets/trajectories/two-axis-waypoints-vs-overlap.json" download>过航点 vs Overlap JSON ↗</a>
+        <a href="assets/trajectories/two-axis-waypoints-vs-overlap.json" download>连续过弯 vs 拐角重叠 JSON ↗</a>
         <a href="assets/trajectories/three-axis.svg" target="_blank" rel="noopener">3 轴完整 SVG 图 ↗</a>
       </div>
     </div>
-    <p class="trajectory-caption">所有公开示例均已通过连续性及极限包络核验（3 轴实例终点最大绝对误差 1.55 × 10⁻¹⁵）。</p>
+    <p class="trajectory-caption">以下示例均为真实运行生成的结果，各轴全程平滑受限并精准到达终点。</p>
   </section>
 
   <section id="engineering" aria-labelledby="engineering-title">
     <div class="engineering">
       <div>
         <h2 id="engineering-title">集成到你的运动控制系统。</h2>
-        <p class="summary">将更低的规划耗时与零堆分配接口直接融入高实时控制环。规划在本地完成，可接入 CMake / C++17 工程。</p>
+        <p class="summary">将更短的计算耗时与免内存分配的实时接口直接融入高频控制环。规划在本地完成，可接入 CMake / C++17 工程。</p>
       </div>
       <div class="integration-list">
-        <article class="integration-item"><h3>全模式统一 C++ API</h3><p>覆盖单轴、多轴时间同步、共线相位同步、多路径点优化、离散控制周期与定长到达，支持抛异常与非抛异常 <code>Status</code> 双接口。</p></article>
-        <article class="integration-item"><h3>零堆分配实时缓冲</h3><p>通过 <code>FixedPlan</code> 与外部复用 <code>MultiPlan</code> 缓冲区，消除控制周期内的动态内存分配，实测在 102/110 可比工况领先。</p></article>
+        <article class="integration-item"><h3>全模式统一 C++ 接口</h3><p>覆盖单轴、多轴同步、相位直线协同、多路点连续过弯与节拍对齐，兼顾常规调用与高实时无异常返回模式。</p></article>
+        <article class="integration-item"><h3>固定缓冲区免动态分配</h3><p>支持复用固定大小的工作缓冲区，消除控制周期内的动态内存分配，实测在 102/110 组可比工况中耗时更低。</p></article>
         <article class="integration-item"><h3>安全恢复与灵活部署</h3><p>自动处理初始 V/A 越界制动交接，默认低延迟单线程执行，亦兼容原有接口。</p></article>
       </div>
     </div>
@@ -319,7 +319,7 @@
 
 <script>
   'use strict';
-  const measurements = {"single":{"name":"单轴完整规划","description":"单轴完整规划，覆盖随机端点、变动约束和静止起停。速度与加速度采用非对称限幅。","rows":[{"axes":1,"ospva":{"mean":0.3274369999999921,"p50":0.39,"p99":0.662},"ruckig":{"mean":0.5469104999999777,"p50":0.531,"p99":0.721},"label":"随机端点"},{"axes":1,"ospva":{"mean":0.3193713333333278,"p50":0.37,"p99":0.621},"ruckig":{"mean":0.5452666666666466,"p50":0.531,"p99":0.701},"label":"变动约束"},{"axes":1,"ospva":{"mean":0.11373816666666493,"p50":0.11,"p99":0.19},"ruckig":{"mean":0.2304761666666475,"p50":0.27,"p99":0.361},"label":"静止起停"}]},"rest":{"name":"静止起停 · 变动约束","description":"静止起停 · 变动约束；2–6 轴时间同步，速度与加速度允许正负不等幅，jerk 正负等幅。","rows":[{"axes":2,"ospva":{"mean":0.2750078333333063,"p50":0.27,"p99":0.391},"ruckig":{"mean":0.7048220000000326,"p50":0.681,"p99":1.223}},{"axes":3,"ospva":{"mean":0.3881545000000238,"p50":0.381,"p99":0.531},"ruckig":{"mean":1.152750499999989,"p50":1.112,"p99":1.953}},{"axes":4,"ospva":{"mean":0.4993006666666662,"p50":0.491,"p99":0.962},"ruckig":{"mean":1.5572628333333303,"p50":1.503,"p99":2.455}},{"axes":5,"ospva":{"mean":0.6089868333333268,"p50":0.601,"p99":0.872},"ruckig":{"mean":1.9733033333333514,"p50":1.933,"p99":2.986}},{"axes":6,"ospva":{"mean":0.7138548333333565,"p50":0.702,"p99":0.972},"ruckig":{"mean":2.3947816666666735,"p50":2.354,"p99":3.547}}]},"random":{"name":"随机端点 · 固定约束","description":"随机端点 · 固定约束；2–6 轴时间同步，速度与加速度允许正负不等幅，jerk 正负等幅。","rows":[{"axes":2,"ospva":{"mean":0.6094935000000055,"p50":0.531,"p99":1.814},"ruckig":{"mean":1.5450263333333283,"p50":1.473,"p99":2.565}},{"axes":3,"ospva":{"mean":0.7629526666666778,"p50":0.671,"p99":2.004},"ruckig":{"mean":2.5133153333333262,"p50":2.445,"p99":3.937}},{"axes":4,"ospva":{"mean":0.9075499999999883,"p50":0.821,"p99":2.254},"ruckig":{"mean":3.40046183333333,"p50":3.346,"p99":5.109}},{"axes":5,"ospva":{"mean":1.0690618333333466,"p50":0.952,"p99":2.695},"ruckig":{"mean":4.340318666666654,"p50":4.278,"p99":6.352}},{"axes":6,"ospva":{"mean":1.199766833333331,"p50":1.092,"p99":2.956},"ruckig":{"mean":5.260682333333347,"p50":5.19,"p99":7.524}}]},"heterogeneous":{"name":"随机端点 · 变动约束","description":"随机端点 · 变动约束；2–6 轴时间同步，速度与加速度允许正负不等幅，jerk 正负等幅。","rows":[{"axes":2,"ospva":{"mean":0.6241643333333392,"p50":0.561,"p99":1.793},"ruckig":{"mean":1.548116500000007,"p50":1.492,"p99":2.555}},{"axes":3,"ospva":{"mean":0.8081406666666767,"p50":0.721,"p99":2.134},"ruckig":{"mean":2.5240719999999977,"p50":2.465,"p99":4.037}},{"axes":4,"ospva":{"mean":0.9884394999999973,"p50":0.892,"p99":2.435},"ruckig":{"mean":3.4616473333333326,"p50":3.406,"p99":5.17}},{"axes":5,"ospva":{"mean":1.170040166666673,"p50":1.072,"p99":2.975},"ruckig":{"mean":4.3743069999999955,"p50":4.328,"p99":6.241}},{"axes":6,"ospva":{"mean":1.3274779999999968,"p50":1.212,"p99":3.226},"ruckig":{"mean":5.324733166666659,"p50":5.27,"p99":7.494}}]},"recovery":{"name":"超限安全恢复 · 零分配 (2–6 轴)","description":"2026-12-05 综合评测 brake_mixed（2–6 轴部分关节 V/A 超限、非对称约束）：OSPVA PRO 零堆分配 Status/FixedPlan 对比 Ruckig Community 对象复用。","rows":[{"axes":2,"ospva":{"mean":0.884,"p50":0.841,"p99":1.864},"ruckig":{"mean":1.697,"p50":1.643,"p99":2.926}},{"axes":3,"ospva":{"mean":1.4,"p50":1.362,"p99":2.604},"ruckig":{"mean":2.665,"p50":2.595,"p99":4.128}},{"axes":4,"ospva":{"mean":1.917,"p50":1.874,"p99":3.176},"ruckig":{"mean":3.619,"p50":3.557,"p99":5.39}},{"axes":5,"ospva":{"mean":2.455,"p50":2.404,"p99":4.529},"ruckig":{"mean":4.587,"p50":4.498,"p99":6.603}},{"axes":6,"ospva":{"mean":3.197,"p50":3.106,"p99":6.031},"ruckig":{"mean":5.731,"p50":5.691,"p99":8.366}}]},"phase":{"name":"相位同步 · 运动接续 (2–6 轴)","description":"2026-12-06 同机配对实测（collinear_moving，2–6 轴）：OSPVA PRO 相位同步（100% 触发直线联动）对比 Ruckig Community Synchronization::Phase（异构限幅下双方缩放策略不同，仅 62.1%–86.4% 样本共同耗时一致；非共线自动降级场景则 100% 时长一致）。","rows":[{"axes":2,"ospva":{"mean":0.493,"p50":0.431,"p99":0.761},"ruckig":{"mean":0.941,"p50":1.072,"p99":2.073}},{"axes":3,"ospva":{"mean":0.588,"p50":0.531,"p99":0.871},"ruckig":{"mean":1.478,"p50":1.633,"p99":3.016}},{"axes":4,"ospva":{"mean":0.675,"p50":0.631,"p99":0.962},"ruckig":{"mean":2.084,"p50":2.214,"p99":4.028}},{"axes":5,"ospva":{"mean":0.77,"p50":0.732,"p99":1.022},"ruckig":{"mean":2.683,"p50":2.755,"p99":4.98}},{"axes":6,"ospva":{"mean":0.871,"p50":0.841,"p99":1.162},"ruckig":{"mean":3.293,"p50":3.317,"p99":6.142}}]}};
+  const measurements = {"single":{"name":"单轴完整规划","description":"单轴完整规划，覆盖随机端点、变动约束和静止起停。速度与加速度采用非对称限幅。","rows":[{"axes":1,"ospva":{"mean":0.3274369999999921,"p50":0.39,"p99":0.662},"ruckig":{"mean":0.5469104999999777,"p50":0.531,"p99":0.721},"label":"随机端点"},{"axes":1,"ospva":{"mean":0.3193713333333278,"p50":0.37,"p99":0.621},"ruckig":{"mean":0.5452666666666466,"p50":0.531,"p99":0.701},"label":"变动约束"},{"axes":1,"ospva":{"mean":0.11373816666666493,"p50":0.11,"p99":0.19},"ruckig":{"mean":0.2304761666666475,"p50":0.27,"p99":0.361},"label":"静止起停"}]},"rest":{"name":"静止起停 · 变动约束","description":"静止起停 · 变动约束；2–6 轴时间同步，速度与加速度允许正负不等幅，jerk 正负等幅。","rows":[{"axes":2,"ospva":{"mean":0.2750078333333063,"p50":0.27,"p99":0.391},"ruckig":{"mean":0.7048220000000326,"p50":0.681,"p99":1.223}},{"axes":3,"ospva":{"mean":0.3881545000000238,"p50":0.381,"p99":0.531},"ruckig":{"mean":1.152750499999989,"p50":1.112,"p99":1.953}},{"axes":4,"ospva":{"mean":0.4993006666666662,"p50":0.491,"p99":0.962},"ruckig":{"mean":1.5572628333333303,"p50":1.503,"p99":2.455}},{"axes":5,"ospva":{"mean":0.6089868333333268,"p50":0.601,"p99":0.872},"ruckig":{"mean":1.9733033333333514,"p50":1.933,"p99":2.986}},{"axes":6,"ospva":{"mean":0.7138548333333565,"p50":0.702,"p99":0.972},"ruckig":{"mean":2.3947816666666735,"p50":2.354,"p99":3.547}}]},"random":{"name":"随机端点 · 固定约束","description":"随机端点 · 固定约束；2–6 轴时间同步，速度与加速度允许正负不等幅，jerk 正负等幅。","rows":[{"axes":2,"ospva":{"mean":0.6094935000000055,"p50":0.531,"p99":1.814},"ruckig":{"mean":1.5450263333333283,"p50":1.473,"p99":2.565}},{"axes":3,"ospva":{"mean":0.7629526666666778,"p50":0.671,"p99":2.004},"ruckig":{"mean":2.5133153333333262,"p50":2.445,"p99":3.937}},{"axes":4,"ospva":{"mean":0.9075499999999883,"p50":0.821,"p99":2.254},"ruckig":{"mean":3.40046183333333,"p50":3.346,"p99":5.109}},{"axes":5,"ospva":{"mean":1.0690618333333466,"p50":0.952,"p99":2.695},"ruckig":{"mean":4.340318666666654,"p50":4.278,"p99":6.352}},{"axes":6,"ospva":{"mean":1.199766833333331,"p50":1.092,"p99":2.956},"ruckig":{"mean":5.260682333333347,"p50":5.19,"p99":7.524}}]},"heterogeneous":{"name":"随机端点 · 变动约束","description":"随机端点 · 变动约束；2–6 轴时间同步，速度与加速度允许正负不等幅，jerk 正负等幅。","rows":[{"axes":2,"ospva":{"mean":0.6241643333333392,"p50":0.561,"p99":1.793},"ruckig":{"mean":1.548116500000007,"p50":1.492,"p99":2.555}},{"axes":3,"ospva":{"mean":0.8081406666666767,"p50":0.721,"p99":2.134},"ruckig":{"mean":2.5240719999999977,"p50":2.465,"p99":4.037}},{"axes":4,"ospva":{"mean":0.9884394999999973,"p50":0.892,"p99":2.435},"ruckig":{"mean":3.4616473333333326,"p50":3.406,"p99":5.17}},{"axes":5,"ospva":{"mean":1.170040166666673,"p50":1.072,"p99":2.975},"ruckig":{"mean":4.3743069999999955,"p50":4.328,"p99":6.241}},{"axes":6,"ospva":{"mean":1.3274779999999968,"p50":1.212,"p99":3.226},"ruckig":{"mean":5.324733166666659,"p50":5.27,"p99":7.494}}]},"recovery":{"name":"超限安全恢复 · 零分配 (2–6 轴)","description":"2026-12-05 多轴初始超限实测（2–6 轴部分关节初始速度或加速度超限）：OSPVA PRO 高频免分配接口对比 Ruckig Community 对象复用。","rows":[{"axes":2,"ospva":{"mean":0.884,"p50":0.841,"p99":1.864},"ruckig":{"mean":1.697,"p50":1.643,"p99":2.926}},{"axes":3,"ospva":{"mean":1.4,"p50":1.362,"p99":2.604},"ruckig":{"mean":2.665,"p50":2.595,"p99":4.128}},{"axes":4,"ospva":{"mean":1.917,"p50":1.874,"p99":3.176},"ruckig":{"mean":3.619,"p50":3.557,"p99":5.39}},{"axes":5,"ospva":{"mean":2.455,"p50":2.404,"p99":4.529},"ruckig":{"mean":4.587,"p50":4.498,"p99":6.603}},{"axes":6,"ospva":{"mean":3.197,"p50":3.106,"p99":6.031},"ruckig":{"mean":5.731,"p50":5.691,"p99":8.366}}]},"phase":{"name":"相位同步 · 运动接续 (2–6 轴)","description":"2026-12-06 同机配对实测（2–6 轴运动中相位同步）：OSPVA PRO 相位同步（100% 直线协同）对比 Ruckig Community 相位模式（不同限幅下共同耗时一致率为 62.1%–86.4%，非共线自动切回时间同步场景 100% 一致）。","rows":[{"axes":2,"ospva":{"mean":0.493,"p50":0.431,"p99":0.761},"ruckig":{"mean":0.941,"p50":1.072,"p99":2.073}},{"axes":3,"ospva":{"mean":0.588,"p50":0.531,"p99":0.871},"ruckig":{"mean":1.478,"p50":1.633,"p99":3.016}},{"axes":4,"ospva":{"mean":0.675,"p50":0.631,"p99":0.962},"ruckig":{"mean":2.084,"p50":2.214,"p99":4.028}},{"axes":5,"ospva":{"mean":0.77,"p50":0.732,"p99":1.022},"ruckig":{"mean":2.683,"p50":2.755,"p99":4.98}},{"axes":6,"ospva":{"mean":0.871,"p50":0.841,"p99":1.162},"ruckig":{"mean":3.293,"p50":3.317,"p99":6.142}}]}};
   let currentGroup = 'single', currentMetric = 'mean';
   function render() {
     const group = measurements[currentGroup], metric = currentMetric;
@@ -460,9 +460,9 @@
     const savePct = ((c.stop.duration - c.opt.duration) / c.stop.duration * 100).toFixed(1);
     pill.textContent = `优化耗时 ${c.opt.duration.toFixed(3)} s (-${savePct}%) · 求解 ${c.solve_us.toFixed(1)} μs`;
     const subBtns = `<div class="demo-presets">${dataWp.map((item, i) => `<button type="button" data-sub-idx="${i}" ${i === subIdx ? 'style="border-color:#215cdb;color:#215cdb"' : ''}>${item.name}</button>`).join('')}</div>`;
-    buildXYAndWave(`C² 稀疏优化 (${c.opt.duration.toFixed(2)} s)`, `Stop-and-Go (${c.stop.duration.toFixed(2)} s)`, c.opt.pts, c.stop.pts, [
-      { title: 'X 轴速度 vx(t)：C² 优化连续高速过弯 vs Stop-and-Go 归零', series: [{ pts: c.opt.pts.map(p => [p[0], p[3]]), color: '#215cdb' }, { pts: c.stop.pts.map(p => [p[0], p[3]]), color: '#8c9db7', dash: '4 4' }] },
-      { title: 'Y 轴速度 vy(t)：热启动 ${c.warm.duration.toFixed(2)} s → 优化 ${c.opt.duration.toFixed(2)} s', series: [{ pts: c.opt.pts.map(p => [p[0], p[4]]), color: '#087f86' }, { pts: c.stop.pts.map(p => [p[0], p[4]]), color: '#8c9db7', dash: '4 4' }] }
+    buildXYAndWave(`连续过弯 (${c.opt.duration.toFixed(2)} s)`, `逐点停走 (${c.stop.duration.toFixed(2)} s)`, c.opt.pts, c.stop.pts, [
+      { title: 'X 轴速度 vx(t)：连续过弯 vs 逐点停走', series: [{ pts: c.opt.pts.map(p => [p[0], p[3]]), color: '#215cdb' }, { pts: c.stop.pts.map(p => [p[0], p[3]]), color: '#8c9db7', dash: '4 4' }] },
+      { title: 'Y 轴速度 vy(t)：连续过弯 ${c.opt.duration.toFixed(2)} s vs 逐点停走 ${c.stop.duration.toFixed(2)} s', series: [{ pts: c.opt.pts.map(p => [p[0], p[4]]), color: '#087f86' }, { pts: c.stop.pts.map(p => [p[0], p[4]]), color: '#8c9db7', dash: '4 4' }] }
     ], c.waypoints, c.stop.duration, subBtns);
     view.querySelectorAll('[data-sub-idx]').forEach(b => b.addEventListener('click', () => { subIdx = Number(b.dataset.subIdx); renderActive(); }));
   }
@@ -471,12 +471,12 @@
     const c = dataOv[subIdx] || dataOv[0];
     const saveOv = ((c.ov.dur - c.opt.dur) / c.ov.dur * 100).toFixed(1);
     const saveStop = ((c.stop.dur - c.opt.dur) / c.stop.dur * 100).toFixed(1);
-    pill.textContent = `过航点 C² ${c.opt.dur.toFixed(3)} s · 安全 Overlap ${c.ov.dur.toFixed(3)} s (-${saveOv}%) · 停走 ${c.stop.dur.toFixed(3)} s (-${saveStop}%)`;
+    pill.textContent = `连续过弯 ${c.opt.dur.toFixed(3)} s · 拐角重叠 ${c.ov.dur.toFixed(3)} s (-${saveOv}%) · 停走 ${c.stop.dur.toFixed(3)} s (-${saveStop}%)`;
     const subBtns = `<div class="demo-presets">${dataOv.map((item, i) => `<button type="button" data-sub-idx="${i}" ${i === subIdx ? 'style="border-color:#215cdb;color:#215cdb"' : ''}>${item.name}</button>`).join('')}</div>`;
     const maxDur = c.stop.dur;
     view.innerHTML = `
       ${subBtns}
-      <div class="legend" style="margin-bottom:8px"><span><i class="swatch" style="background:#215cdb"></i>过航点 C² 优化（严格过点）</span><span><i class="swatch" style="background:#d97706"></i>单段起停 + 安全 Overlap（拐角偏离）</span><span><i class="swatch" style="background:#8c9db7"></i>单段起停 Stop-and-Go</span></div>
+      <div class="legend" style="margin-bottom:8px"><span><i class="swatch" style="background:#215cdb"></i>连续过弯（严格经过路点）</span><span><i class="swatch" style="background:#d97706"></i>拐角重叠（安全不超限，但偏离路点）</span><span><i class="swatch" style="background:#8c9db7"></i>逐点停走</span></div>
       <div class="trajectory-controls"><label for="tov-slider">同步时间进度</label><input id="tov-slider" type="range" min="0" max="100" value="${sliderVal}" step="0.5"><output id="tov-lbl"></output></div>
       <div class="xy-dual-grid">
         <div class="demo-charts" id="tov-xy"></div>
@@ -491,7 +491,7 @@
     const sx = v => L + (W - L - R) / 2 + (v - cx) * scale, sy = v => U + (H - U - B) / 2 - (v - cy) * scale;
     const wpSvg = c.wps.map((w, idx) => `<circle cx="${sx(w[0]).toFixed(1)}" cy="${sy(w[1]).toFixed(1)}" r="4" fill="#fff" stroke="#c55535" stroke-width="2"/><text x="${(sx(w[0])+6).toFixed(1)}" y="${(sy(w[1])-6).toFixed(1)}" fill="#15243b" font-size="11" font-weight="650">W${idx}</text>`).join('');
     const pStr = (pts, col, lw, dash) => `<path d="${pts.map((p,i)=>`${i?'L':'M'}${sx(p[1]).toFixed(1)} ${sy(p[2]).toFixed(1)}`).join(' ')}" fill="none" stroke="${col}" stroke-width="${lw}" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
-    xyBox.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><text x="${L}" y="18" fill="#15243b" font-size="14" font-weight="650">2D X-Y 轨迹（安全 Overlap 拐角偏离 vs 过航点严格经过）</text><rect x="${L}" y="${U}" width="${W-L-R}" height="${H-U-B}" fill="none" stroke="#e3e9f2"/>${pStr(c.stop.pts,'#8c9db7',1.5,'2 3')}${pStr(c.ov.pts,'#d97706',2.1,'5 4')}${pStr(c.opt.pts,'#215cdb',2.6,'')}${wpSvg}<circle id="tov-dot-stop" r="4.5" fill="#8c9db7" stroke="#fff" stroke-width="1.5"/><circle id="tov-dot-ov" r="5" fill="#d97706" stroke="#fff" stroke-width="1.5"/><circle id="tov-dot-opt" r="5.5" fill="#215cdb" stroke="#fff" stroke-width="2"/></svg>`;
+    xyBox.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><text x="${L}" y="18" fill="#15243b" font-size="14" font-weight="650">2D X-Y 轨迹（连续过弯严格过点 vs 拐角重叠偏离）</text><rect x="${L}" y="${U}" width="${W-L-R}" height="${H-U-B}" fill="none" stroke="#e3e9f2"/>${pStr(c.stop.pts,'#8c9db7',1.5,'2 3')}${pStr(c.ov.pts,'#d97706',2.1,'5 4')}${pStr(c.opt.pts,'#215cdb',2.6,'')}${wpSvg}<circle id="tov-dot-stop" r="4.5" fill="#8c9db7" stroke="#fff" stroke-width="1.5"/><circle id="tov-dot-ov" r="5" fill="#d97706" stroke="#fff" stroke-width="1.5"/><circle id="tov-dot-opt" r="5.5" fill="#215cdb" stroke="#fff" stroke-width="2"/></svg>`;
 
     const WH = 148;
     const waves = [
