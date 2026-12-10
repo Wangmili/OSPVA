@@ -9,6 +9,41 @@
   <title>OSPVA PRO · 实时轨迹生成、相位同步与多路径点过弯</title>
   <link rel="icon" href="assets/design/ospva-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/design/site.css?v=20261206-pro">
+  <style>
+.mobile-applications { display: none; }
+
+@media (max-width: 580px) {
+  .has-mobile-applications > .application-grid { display: none; }
+  .has-mobile-applications > .mobile-applications { display: block; }
+  .mobile-scenario-grid { gap: 14px; }
+  .mobile-scenario { min-width: 0; padding: 16px; }
+  .mobile-scenario-case {
+    margin: 14px 0 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .mobile-scenario-preview {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #f8faff;
+  }
+  .mobile-scenario-preview svg { display: block; width: 100%; height: auto; }
+  .mobile-scenario-related { margin-top: 8px; font-size: 14px; }
+  .mobile-scenario-related summary {
+    min-height: 44px;
+    padding: 11px 0;
+    color: var(--accent);
+    cursor: pointer;
+  }
+  .mobile-scenario-related ul { margin: 0; padding-left: 20px; }
+  .mobile-scenario-related li + li { margin-top: 8px; }
+  .mobile-scenario-stopping { margin: 10px 0 0; }
+}
+  </style>
   <link rel="preload" as="font" href="assets/design/Manrope-Variable.ttf" type="font/ttf" crossorigin>
   <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -177,6 +212,7 @@
       <p>按工序节拍设置多轴同步时间下限。给定停车目标后，可生成终点速度、加速度均为零的平滑轨迹。</p>
     </li>
   </ul>
+  <div class="mobile-applications" hidden></div>
   <div class="application-flow">
     <h3>机器人如何接续新目标</h3>
     <ol class="application-steps">
@@ -688,6 +724,102 @@
   }
   tabs.forEach(b => b.addEventListener('click', () => { active = b.dataset.traj; subIdx = 0; renderActive(); }));
   renderActive();
+
+  const mobileLayout = window.matchMedia('(max-width: 580px)');
+  const applications = document.getElementById('applications');
+  const mobileApplications = applications.querySelector('.mobile-applications');
+
+  function showMobileApplications() {
+    if (!mobileLayout.matches || !mobileApplications.hidden) return;
+
+    const scenarios = applications.querySelectorAll('.application-grid > .application-card');
+    const titles = new Map(Array.from(tabs, tab => [tab.dataset.traj, tab.textContent]));
+    const layout = [
+      { scenario: 0, main: 'phase-xy', related: [] },
+      { scenario: 1, main: 'three-axis', related: ['phase-xy', 'waypoints-8', 'waypoints-overlap'] },
+      { scenario: 3, title: '机械臂动态抓取', main: 'signal-sincos', related: ['sliding-50'] },
+      { scenario: 3, main: 'signal-sincos', related: ['sliding-50'] },
+      { scenario: 4, main: 'waypoints-8', related: ['phase-xy', 'sliding-50', 'signal-sincos'] },
+      { scenario: 2, title: '飞拍（运动中触发成像）', main: 'waypoints-overlap', related: ['phase-xy', 'waypoints-8'] }
+    ];
+
+    function caseLink(key) {
+      const link = document.createElement('a');
+      link.href = '#trajectories';
+      link.textContent = titles.get(key);
+      link.addEventListener('click', () => {
+        active = key;
+        subIdx = 0;
+        renderActive();
+      });
+      return link;
+    }
+
+    // Capture each preview from the existing renderer and restore the archive selection.
+    const previews = new Map();
+    const previousCase = active, previousSubIdx = subIdx;
+    for (const { main } of layout) {
+      if (previews.has(main)) continue;
+      active = main;
+      subIdx = 0;
+      renderActive();
+      const chart = view.querySelector('svg').cloneNode(true);
+      chart.querySelectorAll('.t3-cur, .tsc-cur, [id]').forEach(marker => marker.remove());
+      chart.setAttribute('role', 'img');
+      chart.setAttribute('aria-label', titles.get(main));
+      previews.set(main, chart);
+    }
+    active = previousCase;
+    subIdx = previousSubIdx;
+    renderActive();
+
+    const cards = document.createElement('ul');
+    cards.className = 'application-grid mobile-scenario-grid';
+    for (const { scenario, title, main, related } of layout) {
+      const card = document.createElement('li');
+      card.className = 'application-card mobile-scenario';
+      const heading = scenarios[scenario].querySelector('h3').cloneNode(true);
+      if (title) heading.textContent = title;
+      const description = scenarios[scenario].querySelector('p').cloneNode(true);
+
+      const caseHeading = document.createElement('h4');
+      caseHeading.className = 'mobile-scenario-case';
+      caseHeading.append(caseLink(main));
+      const preview = document.createElement('div');
+      preview.className = 'mobile-scenario-preview';
+      preview.append(previews.get(main).cloneNode(true));
+      card.append(heading, description, caseHeading, preview);
+
+      if (related.length) {
+        const disclosure = document.createElement('details');
+        disclosure.className = 'mobile-scenario-related';
+        const summary = document.createElement('summary');
+        summary.textContent = '相关案例';
+        const list = document.createElement('ul');
+        for (const key of related) {
+          const item = document.createElement('li');
+          item.append(caseLink(key));
+          list.append(item);
+        }
+        disclosure.append(summary, list);
+        card.append(disclosure);
+      }
+      cards.append(card);
+    }
+
+    // The current site also has a separate stopping description. Keep it accessible.
+    const stopping = document.createElement('details');
+    stopping.className = 'mobile-scenario-related mobile-scenario-stopping';
+    const summary = document.createElement('summary');
+    summary.textContent = scenarios[5].querySelector('h3').textContent;
+    stopping.append(summary, scenarios[5].querySelector('p').cloneNode(true));
+    mobileApplications.append(cards, stopping);
+    mobileApplications.hidden = false;
+    applications.classList.add('has-mobile-applications');
+  }
+
+  showMobileApplications();
+  mobileLayout.addEventListener('change', showMobileApplications);
 })();
 </script>
 
